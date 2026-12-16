@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>MolaynaGameParty</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17151C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MolaynaGameParty">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MolaynaGameParty ปาร์ตี้เกมซ่อนบทบาทออนไลน์ เล่นกับเพื่อนผ่านมือถือ: แวร์วูล์ฟ อาวาลอน หนูกินชีส Imposter ผู้บงการ">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MolaynaGameParty"><meta property="og:title" content="MolaynaGameParty · ปาร์ตี้เกมซ่อนบทบาท"><meta property="og:description" content="ชวนเพื่อนมาเล่นแวร์วูล์ฟ อาวาลอน หนูกินชีส Imposter และผู้บงการ ผ่านมือถือ"><meta property="og:image" content="og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MolaynaGameParty"><meta name="twitter:image" content="og-image.jpg">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://molaynagameparty-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
+<style>
+*{box-sizing:border-box}
+:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#17151C;--fg:#E2DDE7;--cd:#292531;--bd:#45404F;--ac:#AAA2B3;--acf:#17151C;--hl:#AAA2B3;color-scheme:dark}
+:root[data-g=ww]{--bg:#182B30;--fg:#D8D7D2;--cd:#164346;--bd:#7B241E;--ac:#9E291E;--acf:#D8D7D2;--hl:#D8D7D2;color-scheme:dark}
+:root[data-g=av]{--bg:#0A0F14;--fg:#EADCC8;--cd:#0F3D3E;--bd:#2E6F73;--ac:#C6601F;--acf:#0A0F14;--hl:#7FB3B8;color-scheme:dark}
+:root[data-g=cm]{--bg:#231E11;--fg:#F5EFD8;--cd:#4A3C23;--bd:#7A6640;--ac:#B69A67;--acf:#231E11;--hl:#DCC89A;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Noto Sans Thai",sans-serif;transition:background .4s,color .4s}
+#app{max-width:100%;margin:0 auto;padding:14px 14px 40px}
+.i{vertical-align:-3px;flex:none}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hdr .t{flex:1;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center;color:var(--hl)}
+.ib,.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}
+.chip{cursor:default;padding:4px 10px;border-radius:99px;font-size:14px;margin:2px}
+button.chip{cursor:pointer;font-weight:700;letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.btn.p,.btn.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+.btn.big{width:100%;margin:6px 0}
+.btn:disabled{opacity:.4}
+.btn:active,.gc:active{transform:scale(.98)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;margin:4px 0}
+.hero{text-align:center;padding:18px 0 4px}
+.logo{width:72px;height:72px;border-radius:22px;background:var(--ac);color:var(--acf);display:grid;place-items:center;margin:0 auto 10px}
+h1{font-size:24px;margin:6px 0;color:var(--hl)}h3{margin:18px 0 4px;color:var(--hl)}
+.mu{opacity:.72;font-size:14px}
+.inp{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:0 14px;margin:6px 0}
+input{font:inherit;color:var(--fg);background:none;border:0;outline:0;width:100%;min-height:48px}
+.gc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--cd);border:1px solid var(--bd);margin:8px 0;cursor:pointer}
+.gc.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.gc>div:nth-child(2){flex:1}
+.gi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--b);color:var(--a);flex:none}
+.code{font-size:44px;font-weight:800;letter-spacing:.25em;text-align:center;color:var(--hl);padding-left:.25em}
+.r{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--bd)}
+.r:last-child{border:0}
+.big{font-size:22px;font-weight:700;text-align:center;padding:10px 0;display:flex;gap:10px;justify-content:center;align-items:center}
+.err{color:#d6513f;font-size:14px;min-height:20px}
+.warn{background:#8a5a00;color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ac);color:var(--acf);padding:8px 16px;border-radius:99px;font-size:14px}
+ol{padding-left:20px}
+:root[data-g=im]{--bg:#2C0107;--fg:#D8D6D7;--cd:#550416;--bd:#797878;--ac:#C42759;--acf:#D8D6D7;--hl:#D8D6D7;color-scheme:dark}
+:root[data-g=pm]{--bg:#190019;--fg:#FBE4D8;--cd:#2B124C;--bd:#522B5B;--ac:#854F6C;--acf:#FBE4D8;--hl:#DFB6B2;color-scheme:dark}
+.st{display:inline-flex;align-items:center;gap:8px}.st .ib{padding:6px 8px}
+.chip.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}.chip[onclick]{cursor:pointer}
+.wd{font-size:34px;font-weight:800;text-align:center;color:var(--hl);padding:6px 0}
+.lg{display:inline-flex;gap:4px}
+.hdr{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 0 4px}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:middle}
+.chip .av{width:20px;height:20px;font-size:11px;margin:0 4px 0 -4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid .btn{margin:0;width:100%}
+.bar{position:sticky;bottom:0;padding:12px 0 6px;background:linear-gradient(transparent,var(--bg) 35%)}
+.dots{display:flex;justify-content:center;gap:8px;margin:6px 0}
+.dots i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd);font-style:normal;font-weight:700}
+.dots i.d{background:var(--bd)}.dots i.n{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+.bar2{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0}.bar2 b{display:block;height:100%;background:var(--ac);transition:width 1s linear}
+.inp input.cd{font-size:26px;text-align:center;font-weight:800;letter-spacing:.35em;text-transform:uppercase}
+li{margin:6px 0}
+
+#wrap{max-width:480px;margin:0 auto;position:relative}
+#stage{display:none;position:absolute;left:14px;right:14px;top:calc(18px + var(--hh,56px));height:132px;border-radius:18px;overflow:hidden;border:1px solid var(--bd);pointer-events:none;isolation:isolate}
+.stg #stage{display:block}.stg .hdr{margin-bottom:146px}
+.sg>div{position:absolute;inset:0}.sg i,.sg u,.sg svg{position:absolute}
+@keyframes tw{to{opacity:.35}}@keyframes dr{from{transform:translateX(0)}to{transform:translateX(560px)}}@keyframes pu{to{box-shadow:0 0 44px 18px #ffd45caa}}@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hb{50%{box-shadow:inset 0 0 44px 12px #c0121acc}}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-140px);opacity:0}}@keyframes run{to{transform:translateX(460px)}}
+@keyframes sw{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}@keyframes eq{from{height:4px}to{height:26px}}
+@keyframes gl{0%,90%,100%{transform:translate(-50%,-50%)}93%{transform:translate(-46%,-52%) skewX(12deg);filter:drop-shadow(3px 0 #C42759)}96%{transform:translate(-54%,-49%);filter:drop-shadow(-3px 0 #0ff)}}
+.ww:before,.ww:after{content:"";position:absolute;inset:0;transition:opacity 1.2s}
+.ww:before{background:linear-gradient(#0b1519,#1f4046)}.ww:after{background:linear-gradient(#7fb9d0,#f1e2b8);opacity:0}.ww.d:after{opacity:1}
+.ww .sx{inset:0;background:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 72% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 18%,#fff,transparent);animation:tw 2.5s infinite alternate;transition:opacity 1s}.ww.d .sx{opacity:0}
+.ww .mo,.ww .su{width:38px;height:38px;border-radius:50%;top:16px;transition:transform 1.2s}
+.ww .mo{left:68%;background:#eee8cf;box-shadow:0 0 28px 8px #eee8cf55}.ww.d .mo{transform:translateY(150px)}
+.ww .su{left:24%;background:#ffd45c;box-shadow:0 0 30px 10px #ffd45c88;transform:translateY(150px)}.ww.d .su{transform:none;animation:pu 3s infinite alternate}
+.ww .fg{left:-140px;top:46px;width:140px;height:34px;background:radial-gradient(closest-side,#cfe3e655,transparent);animation:dr 16s linear infinite}.ww.d .fg{background:radial-gradient(closest-side,#fffd,transparent)}
+.ww .tre{fill:#08110f;transition:fill 1s}.ww.d .tre{fill:#355f47}
+.ww .ey{bottom:16px;width:5px;height:5px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 6px #f00;opacity:0}.ww.t .ey{opacity:1;animation:bl 3s infinite}.ww.t{animation:hb 1s infinite}
+.av0{background:radial-gradient(circle at 50% 45%,#12504f,#0a0f14 72%)}
+.av0 .tb{left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border:2px dashed #2E6F73;border-radius:50%;animation:rot 24s linear infinite}
+.av0 .tb u{width:10px;height:10px;margin:-5px;border-radius:50%;background:#C6601F;box-shadow:0 0 10px #C6601F}
+.av0 .ic,.im0 .ic{left:50%;top:50%;transform:translate(-50%,-50%);color:#EADCC8}
+.av0 .em{bottom:-6px;width:4px;height:4px;border-radius:50%;background:#ff9a3c;animation:up 4s linear infinite}
+.av0.m .tb{animation-duration:5s;border-color:#C6601F}.av0.m .ic{color:#ff9a3c}
+.cm0{background:linear-gradient(#1a1508,#3a2f18);transition:filter 1s}.cm0.d{filter:brightness(1.9) saturate(1.2)}
+.cm0:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#0006}
+.cm0 .ch{right:24px;top:22px;color:#DCC89A;filter:drop-shadow(0 0 8px #DCC89A)}
+.cm0 .ms{bottom:6px;left:-30px;color:#B69A67;animation:run 5s linear infinite}.cm0.d .ms{color:#7a5f2a}
+.im0{background:radial-gradient(circle at 50% 120%,#7a0a22,#2C0107 70%)}
+.im0 .bm{top:-20%;left:30%;width:40%;height:150%;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform-origin:50% 0;animation:sw 5s ease-in-out infinite alternate}
+.im0 .qm{bottom:-40px;font:800 38px/1 system-ui;color:#ffffff18;animation:up 7s linear infinite}
+.im0 .ic{animation:gl 4s infinite}.im0.y .ic{color:#C42759;filter:drop-shadow(0 0 12px #C42759)}
+.im0 .eq{display:none;left:50%;bottom:10px;margin-left:-22px;gap:4px;height:26px;align-items:flex-end}.im0.k .eq{display:flex}.im0 .eq u{position:static;width:6px;background:#C42759;animation:eq .6s infinite alternate}
+#ev{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.ev{position:absolute;inset:0;animation:evf 1.8s both}@keyframes evf{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.ev.day{background:radial-gradient(circle at 50% 20%,#ffd45cdd,#ffd45c00 62%)}.ev.night{background:radial-gradient(circle at 50% 20%,#9db8ffaa,#0b1a3a00 65%)}
+.ev.tn{box-shadow:inset 0 0 90px 30px #c0121a;animation-duration:2.6s}.ev.lose{background:radial-gradient(transparent 30%,#000b);animation-duration:2.6s}
+.cf{position:absolute;top:-16px;width:9px;height:14px;animation:fall 3s linear both}@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+.tkr{position:absolute;top:30%;left:0;right:0;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;animation:tkc 4s both}@keyframes tkc{0%,82%{opacity:1}100%{opacity:0}}
+.tk{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;animation:flip .5s both}@keyframes flip{from{transform:rotateY(90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.tk.ok{background:#2e9e5b;box-shadow:0 0 24px #2e9e5b}.tk.no{background:#c0392b;box-shadow:0 0 24px #c0392b}
+.mg.wf{border-color:#9E291E;background:#3a1210;color:#f3d8d4}
+.dd{position:absolute;top:36%;left:50%;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:#000d;color:#fff;font-size:20px;box-shadow:0 0 30px #c0121a;animation:ddk 2.6s both}@keyframes ddk{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}15%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.pop{animation:pp .45s both}@keyframes pp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.logo{animation:lf 3s ease-in-out infinite alternate}@keyframes lf{to{transform:translateY(-6px) rotate(4deg)}}
+#cb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;background:var(--ac);color:var(--acf);border:0;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px #0006}
+#cn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d6513f;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 5px;display:none}
+#cp{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;max-width:480px;margin:0 auto;height:min(70vh,520px);background:var(--bg);border:1px solid var(--bd);border-radius:18px 18px 0 0;flex-direction:column;box-shadow:0 -8px 30px #0008;padding-bottom:env(safe-area-inset-bottom,0px)}#cp.o{display:flex}
+#ch{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--bd);font-weight:700;color:var(--hl)}
+#cm{flex:1;overflow:auto;padding:10px 14px}.mg{margin:6px 0;max-width:85%;padding:6px 10px;border-radius:14px;background:var(--cd);border:1px solid var(--bd);width:fit-content;word-break:break-word}.mg.me{margin-left:auto;background:var(--ac);color:var(--acf);border-color:var(--ac)}.mg small{display:block;opacity:.7;font-size:11px}
+#cf{display:flex;gap:8px;padding:8px 14px 12px}#cf .inp{flex:1;margin:0}.tb{width:auto;height:auto;padding:4px 10px;border-radius:99px;opacity:.6;font-weight:700}.tb.on{opacity:1;background:var(--ac);color:var(--acf)}#cf .btn{margin:0}
+button.kk{border:0;background:transparent;color:inherit;opacity:.55;font:inherit;padding:0 4px 0 8px;margin:0;cursor:pointer;min-width:0;width:auto;box-shadow:none}
+body.lo,body.lo input,body.lo button{font-family:"Noto Sans Lao",system-ui,sans-serif;font-optical-sizing:auto}
+.vt{box-shadow:0 0 0 3px var(--ac),0 0 20px var(--ac);transform:scale(1.04)}.dim{opacity:.45}
+.rd{position:absolute;inset:0;background:#000b;animation:rdb 5s both}@keyframes rdb{0%{opacity:0}8%,90%{opacity:1}100%{opacity:0}}
+.rc{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 72px/1 system-ui;color:#fff;text-shadow:0 0 20px #C6601F}
+.rl{position:absolute;top:6%;left:0;right:0;text-align:center;color:#fff;font-style:normal;font-size:18px}
+.hr{position:absolute;left:-110px;display:flex;flex-direction:column;align-items:center;animation:ridex 4.2s linear both}@keyframes ridex{to{transform:translateX(calc(100vw + 220px))}}
+.hr u{text-decoration:none;font-size:44px;display:inline-block;animation:gal .35s infinite alternate}@keyframes gal{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-7px)}}
+.hr s{text-decoration:none;font-size:13px;background:#000a;color:#fff;padding:1px 8px;border-radius:99px}
+.nb{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--cd);border:1px solid var(--bd);border-left-width:6px;box-shadow:0 8px 24px #0009;animation:pp .25s both;font-weight:600}.nb.w{border-color:#e0a030}.nb.r{border-color:#d6513f}.nb.g{border-color:#4cd37a}.nb button{background:none;border:0;color:inherit;font-size:22px;min-width:36px;min-height:36px}
+#nf{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:0;right:0;z-index:90;display:grid;gap:6px;padding:0 12px;max-width:640px;margin:0 auto;pointer-events:none}
+.shl{text-align:center;padding:70px 0 20px}.shb{font-size:52px}.shl p{opacity:.7}
+.ib{min-width:44px;min-height:44px}
+.gh{background:none;border:0;color:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 0;font:inherit;cursor:pointer}
+.mdl{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:20px}.mb{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:20px;max-width:340px;width:100%;box-shadow:0 20px 60px #000a;animation:pp .25s both}.mt{font-size:18px;font-weight:700;margin-bottom:14px;text-align:center}.mb .row .btn{flex:1}
+.btn.danger{border-color:#c0392b;color:#ff9c91}
+.pm0{background:linear-gradient(#2B124C,#190019)}.pm0 .pl{top:-4px;width:2px;height:62%;background:#DFB6B2;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}.pm0 .pl u{left:-7px;bottom:-14px;width:16px;height:16px;border-radius:50%;background:#854F6C;box-shadow:0 0 10px #DFB6B288}.pm0 .ic{left:50%;bottom:10px;transform:translateX(-50%);color:#DFB6B2}@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media(min-width:700px){#wrap,#cp{max-width:640px}.grid{grid-template-columns:repeat(3,1fr)}body{font-size:17px}}
+@media(min-width:1100px){#wrap,#cp{max-width:760px}}
+@media(max-width:360px){body{font-size:15px}.btn{padding:0 10px}.code{font-size:36px}.wd{font-size:28px}h1{font-size:21px}}
+.rimg{display:block;width:100%;max-width:240px;margin:8px auto;border-radius:14px}.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rk{border:2px solid var(--bd);border-radius:12px;overflow:hidden;opacity:.45;cursor:pointer;text-align:center;transition:opacity .2s}.rk.on{opacity:1;border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.rk img{width:100%;display:block}.rk b{display:block;font-size:12px;padding:3px 0}.rk.fx{cursor:default}
+@media (prefers-reduced-motion:reduce){.sg *,#ev *,.pop,.logo,.ww.t{animation:none!important;transition:none!important}}
+</style></head><body><div id="wrap"><div id="stage" class="sg"></div><div id="app"><div class="shl"><div class="shb">🎲</div><h1>MolaynaGameParty</h1><p>กำลังโหลด…</p></div></div></div><div id="ev"></div>
+<button id="cb" onclick="cOpen=1;chat()"></button>
+<div id="cp"><div id="ch"></div><div id="cm"></div><form id="cf" onsubmit="cs();return false"><div class="inp"><input id="ci" maxlength="120" autocomplete="off"></div><button class="btn p" id="cs2"></button></form></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),TS=12000,NS='pgh7x';
+const FC={apiKey:"AIzaSyDqhveeNpubbGWfUa-uffAi6TE59NyBRwk",authDomain:"molaynagameparty.firebaseapp.com",databaseURL:"https://molaynagameparty-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"molaynagameparty",storageBucket:"molaynagameparty.firebasestorage.app",messagingSenderId:"208744835812",appId:"1:208744835812:web:6c7e8bdd2f70df77ac5af1"};
+let DB=null;try{firebase.initializeApp(FC);DB=firebase.database()}catch(_){}
+const GN={ww:'แวร์วูล์ฟ',av:'อาวาลอน',cm:'หนูกินชีส',im:'Imposter',pm:'ผู้บงการ'},GI={ww:'wolf',av:'shield',cm:'cheese',im:'mask',pm:'eye'},MN={ww:[4,12],av:[5,10],cm:[3,10],im:[3,12],pm:[4,12]},EV=['มือสังหาร','มอร์กานา','สมุนร้าย'];
+const GC={ww:['#182B30','#9E291E'],av:['#0A0F14','#C6601F'],cm:['#231E11','#B69A67'],im:['#2C0107','#C42759'],pm:['#190019','#854F6C']};
+const GD={ww:'หมาป่าซ่อนในหมู่บ้าน คืนล่า เช้าโหวต',av:'ฝ่ายดีกับฝ่ายร้ายแย่งชิงภารกิจ',cm:'ใครแอบกินชีสตอนทุกคนหลับ?',im:'ใครคือผู้แฝงตัวที่ไม่รู้คำตอบ?',pm:'ถามใช่/ไม่ใช่ให้เจอคำลับ ระวังผู้บงการที่แอบชี้ทาง'};
+const RULES={
+ ww:['ทุกคนได้บทบาทลับ: หมาป่า ชาวบ้าน ผู้หยั่งรู้ บอดี้การ์ด ผู้ปิดปาก คนถึก หรือบทบาทอื่นที่โฮสต์เลือก หมาป่าจะเห็นพวกเดียวกัน','โฮสต์เป็นผู้ดำเนินเกม พูดนำให้ทุกคนหลับตา แล้วเรียกหมาป่า ผู้หยั่งรู้ และหมอตื่นทีละฝ่าย','กลางวันทุกคนคุยกัน แล้วโหวตไล่คนที่สงสัย โฮสต์กดสลับตาย/รอดในแอป','ชาวบ้านชนะเมื่อกำจัดหมาป่าหมด หมาป่าชนะเมื่อมีจำนวนเท่าชาวบ้าน'],
+ av:['ฝ่ายดี (เมอร์ลิน เพอร์ซิวาล ผู้ภักดี) ต้องทำภารกิจสำเร็จก่อน ฝ่ายร้าย (มือสังหาร มอร์กานา สมุนร้าย) ต้องทำให้ล้ม','เมอร์ลินเห็นฝ่ายร้าย เพอร์ซิวาลเห็นเมอร์ลินกับมอร์กานาปนกัน ฝ่ายร้ายเห็นกันเอง','โฮสต์เลือกคนออกภารกิจ คนในทีมโหวตลับ ผ่านหรือล้ม (เฉพาะฝ่ายร้ายเลือกล้มได้) แล้วเปิดผลรวม','ฝ่ายดีสำเร็จ 3 ภารกิจ แต่ถ้ามือสังหารเดาเมอร์ลินถูก ฝ่ายร้ายชนะ'],
+ cm:['ทุกคนได้เวลาตื่นสุ่ม 1–6 (ซ้ำกันได้) และมีหนูกินชีส 1 คนที่แอบกินชีส','กลางคืนนับเวลา 1 ถึง 6 ใครถึงเวลาตื่นจะเห็นว่าตื่นพร้อมใคร และชีสยังอยู่ไหม','ถ้าตื่นคนเดียวจะเห็นตารางว่าทุกคนตื่นเวลาไหน เอาไปสืบหาคนกินชีส','หนูกินชีสเลือกหนูเมาตอนตื่นเพื่อช่วยตัวเอง','กลางวันคุยแล้วโหวต ถ้าจับหนูกินชีสได้ ฝ่ายหนูชนะ ไม่งั้นหนูกินชีสกับหนูเมาชนะ'],
+ im:['ระบบสุ่มคำลับ 1 คำจากหมวดที่โฮสต์เลือก (สถานที่ สัตว์ บุคคล ประเทศ สิ่งของ) ทุกคนรู้คำ ยกเว้นผู้แฝงตัว 1 คน','ผลัดกันใบ้คนละไม่กี่วินาทีตามที่โฮสต์ตั้ง วนตามจำนวนรอบ ถ้าเป็นสถานที่ แต่ละคนจะมีอาชีพที่ทำที่นั่นให้ใบ้จากอาชีพตัวเอง','หมดรอบแล้วทุกคนโหวตว่าใครคือผู้แฝงตัว ถ้าโหวตถูก ฝ่ายผู้เล่นชนะทันที','ถ้าโหวตไม่ถูก ผู้แฝงตัวต้องพิมพ์เดาคำตอบ (รู้แค่จำนวนคำ) เดาตรงชนะ เดาผิดแพ้','พิมพ์เดาได้ทั้งภาษาไทย ลาว หรืออังกฤษ']
+};
+const P={
+ dice:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/>',
+ wolf:'<path d="M4 3l4 4h8l4-4v9c0 5-3.5 9-8 9s-8-4-8-9z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><path d="M11 16h2"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ cheese:'<path d="M3 18v-5L21 5v13z"/><circle cx="9" cy="15" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="17" cy="16" r=".8"/>',
+ mouse:'<circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3"/><path d="M5 13c0-3 3-5 7-5s7 2 7 5a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>',
+ skull:'<path d="M5 12a7 7 0 1 1 14 0v3l-2 1v3H7v-3l-2-1z"/><circle cx="9.5" cy="12" r="1.5"/><circle cx="14.5" cy="12" r="1.5"/>',
+ check:'<path d="M5 12l5 5L20 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ home:'<path d="M3 11l9-8 9 8v9H3z"/><path d="M9 20v-6h6v6"/>',
+ exit:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
+ door:'<path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H3"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.5"/>',
+ wine:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v7M8 21h8"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M19 12H5M12 5l-7 7 7 7"/>',
+ flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ mask:'<path d="M3 8c3-2 6-2 9 0 3-2 6-2 9 0v4c0 4-4 7-9 7s-9-3-9-7z"/><circle cx="8.5" cy="12" r="1.3"/><circle cx="15.5" cy="12" r="1.3"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ minus:'<path d="M5 12h14"/>',
+ volume:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+ volumeoff:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+ music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
+};
+P.chat='<path d="M4 5h16v11H9l-5 4z"/>';
+const I=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const IMC={pl:'สถานที่',an:'สัตว์',pe:'บุคคล',co:'ประเทศ',ob:'สิ่งของ',fr:'ผลไม้',mv:'หนังดัง',am:'อนิเมะ',gm:'เกม',cr:'ยี่ห้อรถ',sn:'ขนม',yt:'ยูทูบเบอร์',gk:'ความรู้ทั่วไป'};
+const IMD={
+pl:['โรงพยาบาล|ໂຮງໝໍ|hospital|1|หมอ/ໝໍ,พยาบาล/ພະຍາບານ,คนไข้/ຄົນເຈັບ,เภสัชกร/ເພສັດຊະກອນ','โรงเรียน|ໂຮງຮຽນ|school|1|ครู/ຄູ,นักเรียน/ນັກຮຽນ,ผู้อำนวยการ/ຜູ້ອຳນວຍການ,ภารโรง/ຄົນເຮັດຄວາມສະອາດ','สนามบิน|ສະໜາມບິນ|airport|1|นักบิน/ນັກບິນ,แอร์โฮสเตส/ແອໂຮສເຕສ,ผู้โดยสาร/ຜູ້ໂດຍສານ,ศุลกากร/ພາສີ','ร้านอาหาร|ຮ້ານອາຫານ|restaurant|1|พ่อครัว/ພໍ່ຄົວ,พนักงานเสิร์ฟ/ພະນັກງານເສີບ,ลูกค้า/ລູກຄ້າ,แคชเชียร์/ແຄຊຽ','ชายหาด|ຫາດຊາຍ|beach|1|ไลฟ์การ์ด/ໄລຟ໌ກາດ,นักท่องเที่ยว/ນັກທ່ອງທ່ຽວ,คนขายไอศกรีม/ຄົນຂາຍກະແລມ,ช่างภาพ/ຊ່າງພາບ','ธนาคาร|ທະນາຄານ|bank|1|พนักงานธนาคาร/ພະນັກງານທະນາຄານ,ยาม/ຍາມ,ลูกค้า/ລູກຄ້າ,ผู้จัดการ/ຜູ້ຈັດການ','สวนสัตว์|ສວນສັດ|zoo|1|ผู้ดูแลสัตว์/ຜູ້ດູແລສັດ,สัตวแพทย์/ສັດຕະວະແພດ,นักท่องเที่ยว/ນັກທ່ອງທ່ຽວ,คนขายตั๋ว/ຄົນຂາຍປີ້','โรงหนัง|ໂຮງໜັງ|cinema|1|คนฉายหนัง/ຄົນສາຍໜັງ,คนขายป๊อปคอร์น/ຄົນຂາຍປ໊ອບຄອນ,ผู้ชม/ຜູ້ຊົມ,คนฉีกตั๋ว/ຄົນຈີກປີ້','ห้างสรรพสินค้า|ຫ້າງສັບພະສິນຄ້າ|mall|1|พนักงานขาย,รปภ.,ลูกค้า,แม่บ้าน','โรงแรม|ໂຮງແຮມ|hotel|1|พนักงานต้อนรับ,แม่บ้าน,แขกที่พัก,พนักงานยกกระเป๋า','ห้องสมุด|ຫ້ອງສະໝຸດ|library|1|บรรณารักษ์,นักเรียน,คนอ่านหนังสือ,ผู้ดูแล','ฟิตเนส||gym|1|เทรนเนอร์,สมาชิก,พนักงานต้อนรับ,คนทำความสะอาด','ตลาด|ຕະຫຼາດ|market|1|แม่ค้า,พ่อค้า,ลูกค้า,คนแบกของ','สถานีตำรวจ||police station|2|ตำรวจ,ผู้แจ้งความ,ผู้ต้องหา,สารวัตร','วัด|ວັດ|temple|1|พระ,เด็กวัด,ผู้มาทำบุญ,แม่ชี','สนามฟุตบอล||stadium|1|นักฟุตบอล,โค้ช,กรรมการ,แฟนบอล'],
+an:['ช้าง|ຊ້າງ|elephant','สิงโต|ສິງໂຕ|lion','เสือ|ເສືອ|tiger','ลิง|ລິງ|monkey','หมี|ໝີ|bear','จระเข้|ຈະເຂ້|crocodile','กระต่าย|ກະຕ່າຍ|rabbit','ม้า|ມ້າ|horse','งู|ງູ|snake','แพนกวิน|ເພັນກວິນ|penguin','ยีราฟ|ຢີຣາຟ|giraffe','ปลาโลมา|ປາໂລມາ|dolphin','นกแก้ว|ນົກແກ້ວ|parrot','ไก่|ໄກ່|chicken','แมว|ແມວ|cat','หมา|ໝາ|dog','ปลาฉลาม|ປາສະຫຼາມ|shark','ผีเสื้อ|ຜີເສື້ອ|butterfly','ค้างคาว||bat','นกฮูก||owl','ปลาหมึก||octopus','เต่า|ເຕົ່າ|turtle','ฮิปโป||hippo','จิงโจ้||kangaroo','แพนด้า||panda','เป็ด|ເປັດ|duck'],
+pe:['ไอน์สไตน์||einstein','เมสซี่||messi','โรนัลโด||ronaldo','ไมเคิล แจ็คสัน||michael jackson|2','บรูซ ลี||bruce lee|2','สตีฟ จ็อบส์||steve jobs|2','นโปเลียน||napoleon','โมสาร์ท||mozart','เอลวิส เพรสลีย์||elvis presley|2','ชาร์ลี แชปลิน||charlie chaplin|2','ลิซ่า แบล็กพิงก์||lisa blackpink|2','บีทีเอส||bts','เทย์เลอร์ สวิฟต์||taylor swift|2','ไมเคิล จอร์แดน||michael jordan|2','เนย์มาร์||neymar','อีลอน มัสก์||elon musk|2','เฉินหลง||jackie chan|2','แจ็ค หม่า||jack ma|2','บิล เกตส์||bill gates|2','เจ็ต ลี||jet li|2'],
+co:['ญี่ปุ่น|ຍີ່ປຸ່ນ|japan','เกาหลีใต้|ເກົາຫຼີໃຕ້|south korea|2','อเมริกา|ອາເມຣິກາ|america','ฝรั่งเศส|ຝຣັ່ງ|france','อังกฤษ|ອັງກິດ|england','จีน|ຈີນ|china','อินเดีย|ອິນເດຍ|india','ออสเตรเลีย|ອົດສະຕຣາລີ|australia','บราซิล|ບຣາຊິນ|brazil','อียิปต์|ອີຢິບ|egypt','เวียดนาม|ຫວຽດນາມ|vietnam','ลาว|ລາວ|laos','รัสเซีย|ຣັດເຊຍ|russia','อิตาลี|ອີຕາລີ|italy','ไทย|ໄທ|thailand','กัมพูชา|ກຳປູເຈຍ|cambodia','พม่า|ມຽນມາ|myanmar','สิงคโปร์||singapore','อินโดนีเซีย||indonesia','มาเลเซีย||malaysia','เยอรมนี||germany','สเปน||spain','แคนาดา||canada','ฟิลิปปินส์||philippines'],
+ob:['ร่ม|ຮົ່ມ|umbrella','แว่นตา|ແວ່ນຕາ|glasses','นาฬิกา|ໂມງ|clock','จักรยาน|ລົດຖີບ|bicycle','กุญแจ|ກະແຈ|key','โทรศัพท์|ໂທລະສັບ|phone','กล้อง|ກ້ອງ|camera','หมอน|ໝອນ|pillow','เก้าอี้|ຕັ່ງ|chair','ไม้กวาด|ໄມ້ກວາດ|broom','ตู้เย็น|ຕູ້ເຢັນ|fridge','ปากกา|ປາກກາ|pen','กรรไกร||scissors','พัดลม|ພັດລົມ|fan','ทีวี|ໂທລະທັດ|tv','กระเป๋า|ກະເປົາ|bag','รองเท้า|ເກີບ|shoes','หมวก|ໝວກ|hat','กระทะ|ກະທະ|pan','มีด|ມີດ|knife','ตะเกียบ||chopsticks','เตารีด||iron','กระจก|ແວ່ນ|mirror'],
+fr:['ทุเรียน|ທຸລຽນ|durian','มะม่วง|ໝາກມ່ວງ|mango','ส้ม|ໝາກກ້ຽງ|orange','กล้วย|ໝາກກ້ວຍ|banana','สับปะรด|ໝາກນັດ|pineapple','แตงโม|ໝາກໂມ|watermelon','องุ่น|ໝາກອະງຸ່ນ|grape','มะละกอ|ໝາກຫຸ່ງ|papaya','ลำไย|ລຳໄຍ|longan','เงาะ|ເງາະ|rambutan','มังคุด||mangosteen','ลิ้นจี่||lychee','แอปเปิ้ล|ໝາກແອບເປິ້ນ|apple','สตรอว์เบอร์รี||strawberry','ขนุน|ໝາກມີ້|jackfruit','ส้มโอ||pomelo','มะพร้าว|ໝາກພ້າວ|coconut','ฝรั่ง|ໝາກສີດາ|guava','เสาวรส||passion fruit|2','ทับทิม||pomegranate'],
+mv:['ไททานิค||titanic','อวตาร||avatar','แฮร์รี่ พอตเตอร์||harry potter|2','ไอรอนแมน||iron man|2','สไปเดอร์แมน||spider-man|2','อเวนเจอร์ส||avengers','จูราสสิค พาร์ค||jurassic park|2','สตาร์ วอร์ส||star wars|2','แบทแมน||batman','โจ๊กเกอร์||joker','ผจญภัยแดนคำสาปราชินีหิมะ||frozen','ทอย สตอรี่||toy story|2','เดอะ ไลอ้อน คิง||the lion king|3','ฟาสต์ แอนด์ ฟิวเรียส||fast and furious|3','พี่มาก..พระโขนง||pee mak|2','ต้มยำกุ้ง||tom yum goong|3','องค์บาก||ong-bak','อินเซ็ปชั่น||inception','อินเตอร์สเตลลาร์||interstellar','เดอะ เมทริกซ์||the matrix|2','โจรสลัดแคริบเบียน||pirates of the caribbean|4','มินเนี่ยน||minions','ชเร็ค||shrek','นีโม่ ปลาน้อยตามหาพ่อ||finding nemo|2','กังฟูแพนด้า||kung fu panda|3','เซนกับจิฮิโระ||spirited away|2'],
+am:['โดราเอมอน||doraemon','นารูโตะ||naruto','วันพีซ||one piece|2','ดราก้อนบอล||dragon ball|2','ยอดนักสืบจิ๋วโคนัน||detective conan|2','ผ่าพิภพไททัน||attack on titan|3','ดาบพิฆาตอสูร||demon slayer|2','จูจุตสึ ไคเซ็น||jujutsu kaisen|2','โปเกมอน||pokemon','เซเลอร์มูน||sailor moon|2','ชินจัง||shin-chan','ฮันเตอร์ x ฮันเตอร์||hunter x hunter|3','เดธโน้ต||death note|2','บลีช||bleach','สปาย x แฟมิลี่||spy x family|3','มายฮีโร่ อคาเดเมีย||my hero academia|3','เชนซอว์แมน||chainsaw man|2','ไฮคิว||haikyuu','ฟูลเมทัล อัลเคมิสต์||fullmetal alchemist|3','โตเกียว กูล||tokyo ghoul|2','ตำนานจอมยุทธ์ภูตถังซาน||soul land|2','สัประยุทธ์ทะลุฟ้า||battle through the heavens|4','ปรมาจารย์ลัทธิมาร||mo dao zu shi|4','โลกอันสมบูรณ์แบบ||perfect world|2','สวรรค์ประทานพร||tian guan ci fu|4','ลิงก์คลิก||link click|2'],
+gm:['อาร์โอวี||rov','ฟรีไฟร์||free fire|2','พับจี||pubg','มายคราฟ||minecraft','โรบล็อกซ์||roblox','โมบายล์ เลเจนด์||mobile legends|2','เก็นชิน อิมแพกต์||genshin impact|2','วาโลแรนต์||valorant','ลีกออฟเลเจนด์||league of legends|3','อมองอัส||among us|2','ฟอร์ตไนท์||fortnite','จีทีเอ||gta','แคนดี้ ครัช||candy crush|2','ฟอลไกส์||fall guys|2','มาริโอ||mario','เซลด้า||zelda','แพ็กแมน||pac-man','เทตริส||tetris','ฟีฟ่า||fifa','โอเวอร์วอทช์||overwatch','ดอตา 2||dota 2|2','เคาน์เตอร์ สไตรค์||counter strike|2','สตาร์ดิว วัลลีย์||stardew valley|2','โปเกมอน โก||pokemon go|2'],
+cr:['โตโยต้า||toyota','ฮอนด้า||honda','มาสด้า||mazda','นิสสัน||nissan','อีซูซุ||isuzu','มิตซูบิชิ||mitsubishi','ซูซูกิ||suzuki','บีเอ็มดับเบิลยู||bmw','เมอร์เซเดส-เบนซ์||mercedes benz|2','เฟอร์รารี่||ferrari','ลัมโบร์กินี||lamborghini','ปอร์เช่||porsche','เทสลา||tesla','ฟอร์ด||ford','เชฟโรเลต||chevrolet','ฮุนได||hyundai','เกีย||kia','เอ็มจี||mg','บีวายดี||byd','วอลโว่||volvo','ออดี้||audi','เล็กซัส||lexus','โรลส์-รอยซ์||rolls royce|2','ซูบารุ||subaru'],
+sn:['โอริโอ||oreo','พริงเกิลส์||pringles','เลย์||lays','ป๊อกกี้||pocky','คิทแคท||kitkat','ข้าวเหนียวมะม่วง||mango sticky rice|3','ไอศกรีม||ice cream|2','โดนัท||donut','มาการอง||macaron','ช็อกโกแลต||chocolate','ขนมครก||khanom krok|2','ทองหยิบ||thong yip|2','ปาท่องโก๋||pa thong ko|3','เฉาก๊วย||grass jelly|2','คุกกี้||cookie','บราวนี่||brownie','ลูกชุบ||look choup|2','ทองม้วน||thong muan|2','วุ้นกะทิ||coconut jelly|2','ชานมไข่มุก||bubble tea|2','ป๊อปคอร์น||popcorn','ทาโกะยากิ||takoyaki'],
+yt:['มิสเตอร์บีสต์||mrbeast','พิวดีพาย||pewdiepie','มาร์คิพลายเออร์||markiplier','ซบิง ซี||zbing z|2','พิมรี่พาย||pimrypie','นิสามณี ณัฐ||nisamanee nutt|3','มาร์ค โรเบอร์||mark rober|2','ไรอันส์ เวิลด์||ryans world|2','โลแกน พอล||logan paul|2','เคเอสไอ||ksi','ดรีม||dream','แจ็คเซปติคอาย||jacksepticeye','ดูด เพอร์เฟกต์||dude perfect|2'],
+gk:['ดวงอาทิตย์||sun','ภูเขาไฟ||volcano','แรงโน้มถ่วง||gravity','ไฟฟ้า||electricity','อินเทอร์เน็ต||internet','สายรุ้ง||rainbow','สึนามิ||tsunami','พีระมิด||pyramid','กำแพงเมืองจีน||great wall|3','ดาวอังคาร||mars','หลุมดำ||black hole|2','วัคซีน||vaccine','แบตเตอรี่||battery','เงินเฟ้อ||inflation','ประชาธิปไตย||democracy','พิพิธภัณฑ์||museum','โอลิมปิก||olympics','เข็มทิศ||compass','แว่นขยาย||magnifier','ปฏิทิน||calendar','แผ่นดินไหว||earthquake','ฟอสซิล||fossil','เครื่องบิน||airplane','ดาวเทียม||satellite','ออกซิเจน||oxygen']
+};
+const nz=s=>String(s).toLowerCase().replace(/[\s.\-_'"’]/g,'');
+const APPR=['เล่นคนละที่: ต้องเปิดห้องคุยเสียงเอง เช่น Discord ของกลุ่มเพื่อน แอปนี้ไม่มีเสียงในตัว','ห้ามถ่ายหน้าจอหรือแชร์หน้าจอตอนมีบทบาทหรือคำลับ','พูดคุยด้วยเสียงเป็นหลัก ห้ามพิมพ์บอกบทบาทหรือคำตอบใน Discord หรือแชท','โฮสต์ต้องเปิดหน้านี้ไว้ตลอดเกม ถ้าโฮสต์ปิด เกมจะจบ','ถ้าหลุดกลางเกม ให้เปิดหน้าเดิมแล้วใส่รหัสห้องเดิม จะกลับเข้าเกมได้ (ใช้เครื่องและเบราว์เซอร์เดิม)','ห้องรองรับสูงสุด 12 คน และเข้าร่วมไม่ได้หลังเกมเริ่ม','เล่นอย่างยุติธรรม ห้ามแอบดูข้อมูลของคนอื่น'];
+const APPL=['ຫຼິ້ນຄົນລະບ່ອນ: ຕ້ອງເປີດຫ້ອງລົມສຽງເອງ ເຊັ່ນ Discord ຂອງກຸ່ມໝູ່ ແອັບນີ້ບໍ່ມີສຽງໃນຕົວ','ຫ້າມຖ່າຍໜ້າຈໍ ຫຼື ແຊຣ໌ໜ້າຈໍຕອນມີບົດບາດ ຫຼື ຄຳລັບ','ລົມກັນດ້ວຍສຽງເປັນຫຼັກ ຫ້າມພິມບອກບົດບາດ ຫຼື ຄຳຕອບໃນ Discord ຫຼື ແຊັດ','ໂຮສຕ້ອງເປີດໜ້ານີ້ໄວ້ຕະຫຼອດເກມ ຖ້າໂຮສປິດ ເກມຈະຈົບ','ຖ້າຫຼຸດກາງເກມ ໃຫ້ເປີດໜ້າເດີມແລ້ວໃສ່ລະຫັດຫ້ອງເດີມ ຈະກັບເຂົ້າເກມໄດ້ (ໃຊ້ເຄື່ອງ ແລະ ເບຣາວເຊີເດີມ)','ຫ້ອງຮອງຮັບສູງສຸດ 12 ຄົນ ແລະ ເຂົ້າຮ່ວມບໍ່ໄດ້ຫຼັງເກມເລີ່ມ','ຫຼິ້ນຢ່າງຍຸຕິທຳ ຫ້າມແອບເບິ່ງຂໍ້ມູນຂອງຄົນອື່ນ'];
+const RL={
+ww:['ທຸກຄົນໄດ້ບົດບາດລັບ: ໝາປ່າ ຊາວບ້ານ ຜູ້ຫຍັ່ງຮູ້ ບອດີ້ການ໌ດ ຜູ້ປິດປາກ ຄົນຖຶກ ນາຍພານ ຫຼື ບົດບາດອື່ນທີ່ໂຮສເລືອກ ໝາປ່າຈະເຫັນພວກດຽວກັນ','ໂຮສເປັນຜູ້ດຳເນີນເກມ ເວົ້ານຳໃຫ້ທຸກຄົນຫຼັບຕາ ແລ້ວເອີ້ນໝາປ່າ ຜູ້ຫຍັ່ງຮູ້ ແລະ ໝໍ ຕື່ນເທື່ອລະຝ່າຍ','ກາງເວັນທຸກຄົນລົມກັນ ແລ້ວໂຫວດໄລ່ຄົນທີ່ສົງໄສ ໂຮສກົດສະຫຼັບຕາຍ/ລອດໃນແອັບ','ຊາວບ້ານຊະນະເມື່ອກຳຈັດໝາປ່າໝົດ ໝາປ່າຊະນະເມື່ອມີຈຳນວນເທົ່າຊາວບ້ານ'],
+av:['ຝ່າຍດີ (ເມີລິນ ເພີຊີວານ ຜູ້ພັກດີ) ຕ້ອງເຮັດພາລະກິດສຳເລັດກ່ອນ ຝ່າຍຮ້າຍ (ມືສັງຫານ ມໍການາ ລູກນ້ອງຮ້າຍ) ຕ້ອງເຮັດໃຫ້ລົ້ມ','ເມີລິນເຫັນຝ່າຍຮ້າຍ ເພີຊີວານເຫັນເມີລິນກັບມໍການາປົນກັນ ຝ່າຍຮ້າຍເຫັນກັນເອງ','ໂຮສເລືອກຄົນອອກພາລະກິດ ຄົນໃນທີມໂຫວດລັບ ຜ່ານ ຫຼື ລົ້ມ (ສະເພາະຝ່າຍຮ້າຍເລືອກລົ້ມໄດ້) ແລ້ວເປີດຜົນລວມ','ຝ່າຍດີສຳເລັດ 3 ພາລະກິດ ແຕ່ຖ້າມືສັງຫານເດົາເມີລິນຖືກ ຝ່າຍຮ້າຍຊະນະ'],
+cm:['ທຸກຄົນໄດ້ເວລາຕື່ນສຸ່ມ 1–6 (ຊ້ຳກັນໄດ້) ແລະ ມີໜູກິນຊີດ 1 ຄົນທີ່ແອບກິນຊີດ','ກາງຄືນນັບເວລາ 1 ຫາ 6 ໃຜຮອດເວລາຕື່ນຈະເຫັນວ່າຕື່ນພ້ອມໃຜ ແລະ ຊີດຍັງຢູ່ບໍ','ຖ້າຕື່ນຄົນດຽວຈະເຫັນຕາຕະລາງວ່າທຸກຄົນຕື່ນເວລາໃດ ເອົາໄປສືບຫາຄົນກິນຊີດ','ໜູກິນຊີດເລືອກໜູເມົາຕອນຕື່ນເພື່ອຊ່ວຍຕົວເອງ','ກາງເວັນລົມກັນແລ້ວໂຫວດ ຖ້າຈັບໜູກິນຊີດໄດ້ ຝ່າຍໜູຊະນະ ບໍ່ດັ່ງນັ້ນໜູກິນຊີດກັບໜູເມົາຊະນະ'],
+im:['ລະບົບສຸ່ມຄຳລັບ 1 ຄຳຈາກໝວດທີ່ໂຮສເລືອກ (ສະຖານທີ່ ສັດ ບຸກຄົນ ປະເທດ ສິ່ງຂອງ) ທຸກຄົນຮູ້ຄຳ ຍົກເວັ້ນຜູ້ແຝງຕົວ 1 ຄົນ','ຜັດກັນໃບ້ຄົນລະບໍ່ເທົ່າໃດວິນາທີຕາມທີ່ໂຮສຕັ້ງ ວົນຕາມຈຳນວນຮອບ ຖ້າເປັນສະຖານທີ່ ແຕ່ລະຄົນຈະມີອາຊີບທີ່ເຮັດບ່ອນນັ້ນ ໃຫ້ໃບ້ຈາກອາຊີບຕົວເອງ','ໝົດຮອບແລ້ວທຸກຄົນໂຫວດວ່າໃຜຄືຜູ້ແຝງຕົວ ຖ້າໂຫວດຖືກ ຝ່າຍຜູ້ຫຼິ້ນຊະນະທັນທີ','ຖ້າໂຫວດບໍ່ຖືກ ຜູ້ແຝງຕົວຕ້ອງພິມເດົາຄຳຕອບ (ຮູ້ແຕ່ຈຳນວນຄຳ) ເດົາຖືກຊະນະ ເດົາຜິດແພ້','ພິມເດົາໄດ້ທັງພາສາໄທ ລາວ ຫຼື ອັງກິດ']
+};
+const LO={
+'ปาร์ตี้เกมซ่อนบทบาท':'ເກມປາຕີ້ຊ່ອນບົດບາດ','เล่นกับเพื่อนบนมือถือคนละเครื่อง ไม่ต้องล็อกอิน':'ຫຼິ້ນກັບໝູ່ເທິງມືຖືຄົນລະເຄື່ອງ ບໍ່ຕ້ອງລັອກອິນ',
+'ชื่อของคุณ':'ຊື່ຂອງເຈົ້າ','สร้างห้อง':'ສ້າງຫ້ອງ','เข้าร่วมห้อง':'ເຂົ້າຮ່ວມຫ້ອງ','เข้าห้อง':'ເຂົ້າຫ້ອງ','เกมในแอป':'ເກມໃນແອັບ','แตะที่เกมเพื่อดูวิธีเล่น':'ແຕະທີ່ເກມເພື່ອເບິ່ງວິທີຫຼິ້ນ',
+'รหัสห้อง 4 ตัว':'ລະຫັດຫ້ອງ 4 ຕົວ','รหัสห้อง':'ລະຫັດຫ້ອງ','วิธีเล่น':'ວິທີຫຼິ້ນ','กฎและวิธีใช้':'ກົດ ແລະ ວິທີໃຊ້','กฎของแอป':'ກົດຂອງແອັບ','ปิดกฎ':'ປິດກົດ',
+'กำลังสร้างห้อง…':'ກຳລັງສ້າງຫ້ອງ…','กำลังหาห้อง…':'ກຳລັງຊອກຫາຫ້ອງ…','อาจใช้เวลาสักครู่':'ອາດໃຊ້ເວລາໜ້ອຍໜຶ່ງ','ยกเลิก':'ຍົກເລີກ',
+'ใส่ชื่อก่อนนะ':'ໃສ່ຊື່ກ່ອນເດີ້','ใส่รหัสห้อง 4 ตัว':'ໃສ່ລະຫັດຫ້ອງ 4 ຕົວ',
+'โหลดระบบเชื่อมต่อไม่ได้ ลองรีเฟรชหรือเปลี่ยนเครือข่าย':'ໂຫຼດລະບົບເຊື່ອມຕໍ່ບໍ່ໄດ້ ລອງຣີເຟຣດ ຫຼື ປ່ຽນເຄືອຂ່າຍ',
+'เชื่อมต่อนานเกินไป ลองใหม่อีกครั้ง':'ເຊື່ອມຕໍ່ດົນເກີນໄປ ລອງໃໝ່ອີກຄັ້ງ',
+'สร้างห้องไม่ได้ เชื่อมต่อฐานข้อมูลไม่ได้ ตรวจเน็ตแล้วลองใหม่':'ສ້າງຫ້ອງບໍ່ໄດ້ ເຊື່ອມຕໍ່ຖານຂໍ້ມູນບໍ່ໄດ້ ກວດເນັດແລ້ວລອງໃໝ່',
+'ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง':'ບໍ່ພົບຫ້ອງນີ້ ກວດລະຫັດອີກຄັ້ງ','โฮสต์ของห้องนี้ออฟไลน์อยู่ ลองใหม่อีกครั้ง':'ໂຮສຂອງຫ້ອງນີ້ອອບລາຍຢູ່ ລອງໃໝ່ອີກຄັ້ງ',
+'โฮสต์ไม่ตอบสนอง ลองใหม่อีกครั้ง':'ໂຮສບໍ່ຕອບສະໜອງ ລອງໃໝ່ອີກຄັ້ງ','เชื่อมต่อฐานข้อมูลไม่ได้ ตรวจเน็ตแล้วลองใหม่':'ເຊື່ອມຕໍ່ຖານຂໍ້ມູນບໍ່ໄດ້ ກວດເນັດແລ້ວລອງໃໝ່',
+'เกมเริ่มไปแล้วหรือห้องเต็ม เข้าร่วมไม่ได้':'ເກມເລີ່ມໄປແລ້ວ ຫຼື ຫ້ອງເຕັມ ເຂົ້າຮ່ວມບໍ່ໄດ້','กลับหน้าหลัก':'ກັບໜ້າຫຼັກ','ปิดห้องนี้? เกมจะจบสำหรับทุกคน':'ປິດຫ້ອງນີ້? ເກມຈະຈົບສຳລັບທຸກຄົນ',
+'การเชื่อมต่อขาดหาย กำลังต่อใหม่…':'ການເຊື່ອມຕໍ່ຂາດ ກຳລັງຕໍ່ໃໝ່…','โฮสต์หลุดการเชื่อมต่อ รอโฮสต์กลับมา…':'ໂຮສຫຼຸດການເຊື່ອມຕໍ່ ລໍຖ້າໂຮສກັບມາ…',
+'คัดลอกรหัส':'ກັອບປີ້ລະຫັດ','คัดลอกลิงก์เชิญ':'ກັອບປີ້ລິ້ງເຊີນ','คัดลอกแล้ว':'ກັອບປີ້ແລ້ວ','ผู้เล่นปกติ':'ຜູ້ຫຼິ້ນປົກກະຕິ','ผู้เล่น ':'ຜູ້ຫຼິ້ນ ',' คน':' ຄົນ','รออีก ':'ລໍຖ້າອີກ ','เกิน ':'ເກີນ ',
+'เริ่มเกม':'ເລີ່ມເກມ','รอโฮสต์เลือกเกมและกดเริ่ม…':'ລໍຖ້າໂຮສເລືອກເກມ ແລະ ກົດເລີ່ມ…',
+'คุณคือหนูกินชีส':'ເຈົ້າຄືໜູກິນຊີດ','คุณคือหนูเมา! ช่วยหนูกินชีสชนะ':'ເຈົ້າຄືໜູເມົາ! ຊ່ວຍໜູກິນຊີດຊະນະ','หนูเมาของคุณคือ ':'ໜູເມົາຂອງເຈົ້າຄື ','คุณคือหนู':'ເຈົ້າຄືໜູ',
+'เวลาตื่นของคุณ':'ເວລາຕື່ນຂອງເຈົ້າ','เตรียมหลับ…':'ກຽມນອນ…','เวลา ':'ເວລາ ','ตื่นเวลา ':'ຕື່ນເວລາ ','เหลืออีก ':'ເຫຼືອອີກ ',' วินาที':' ວິນາທີ','หลับอยู่…':'ນອນຢູ່…',
+'คุณตื่นแล้ว!':'ເຈົ້າຕື່ນແລ້ວ!','เลือกหนูเมาที่จะช่วยคุณ':'ເລືອກໜູເມົາທີ່ຈະຊ່ວຍເຈົ້າ','เลือกหนูเมาแล้ว: ':'ເລືອກໜູເມົາແລ້ວ: ',
+'ตื่นพร้อม ':'ຕື່ນພ້ອມ ','ตื่นคนเดียว':'ຕື່ນຄົນດຽວ','คุณกินชีสไปแล้ว':'ເຈົ້າກິນຊີດໄປແລ້ວ','ชีสหายไปแล้ว!':'ຊີດຫາຍໄປແລ້ວ!','ชีสยังอยู่':'ຊີດຍັງຢູ່',' · ตารางตื่นของทุกคน → ':' · ຕາຕະລາງການຕື່ນຂອງທຸກຄົນ → ',
+'สิ่งที่คุณเห็นตอนกลางคืน':'ສິ່ງທີ່ເຈົ້າເຫັນຕອນກາງຄືນ','หลับตลอดคืน ไม่เห็นอะไรเลย':'ນອນຕະຫຼອດຄືນ ບໍ່ເຫັນຫຍັງເລີຍ','คุยกัน แล้วโหวตคนกินชีส':'ລົມກັນ ແລ້ວໂຫວດຄົນກິນຊີດ','เปิดผลเลย':'ເປີດຜົນເລີຍ',
+'ฝ่ายหนูชนะ!':'ຝ່າຍໜູຊະນະ!','หนูกินชีสและหนูเมาชนะ!':'ໜູກິນຊີດ ແລະ ໜູເມົາຊະນະ!','หนูกินชีส: ':'ໜູກິນຊີດ: ','หนูเมา: ':'ໜູເມົາ: ','โหวต ':'ໂຫວດ ','กลับล็อบบี้':'ກັບລັອບບີ້',
+'แตะเพื่อดูบทบาทของฉัน':'ແຕະເພື່ອເບິ່ງບົດບາດຂອງຂ້ອຍ','ซ่อนบทบาท':'ຊ່ອນບົດບາດ','กลางวัน':'ກາງເວັນ','กลางคืน':'ກາງຄືນ','คุณอยู่ในทีมภารกิจ':'ເຈົ້າຢູ່ໃນທີມພາລະກິດ','สำเร็จ':'ສຳເລັດ','ล้มเหลว':'ລົ້ມເຫຼວ',
+'โหวตภารกิจแล้ว ':'ໂຫວດພາລະກິດແລ້ວ ','แผงโฮสต์':'ແຜງໂຮສ','แตะชื่อเพื่อเลือกคนออกภารกิจ':'ແຕະຊື່ເພື່ອເລືອກຄົນອອກພາລະກິດ','แตะชื่อเพื่อสลับตาย/รอด':'ແຕະຊື່ເພື່ອສະຫຼັບຕາຍ/ລອດ',
+'สลับเป็นกลางคืน':'ສະຫຼັບເປັນກາງຄືນ','สลับเป็นกลางวัน':'ສະຫຼັບເປັນກາງເວັນ','เปิดโหวตภารกิจ':'ເປີດໂຫວດພາລະກິດ','เปิดผล':'ເປີດຜົນ','รอบใหม่':'ຮອບໃໝ່','เปิดเผยบทบาททั้งหมด':'ເປີດເຜີຍບົດບາດທັງໝົດ','(ฉัน)':'(ຂ້ອຍ)',
+'หมาป่าด้วยกัน: ':'ໝາປ່າດ້ວຍກັນ: ','ไม่มี':'ບໍ່ມີ','หมาป่า':'ໝາປ່າ','ผู้หยั่งรู้':'ຜູ້ຫຍັ່ງຮູ້','หมอ':'ໝໍ','ชาวบ้าน':'ຊາວບ້ານ','ฝ่ายร้ายคือ: ':'ຝ່າຍຮ້າຍຄື: ','พวกร้าย: ':'ພວກຮ້າຍ: ',
+'เมอร์ลิน/มอร์กานา คือ 2 คนนี้: ':'ເມີລິນ/ມໍການາ ຄື 2 ຄົນນີ້: ','เมอร์ลิน':'ເມີລິນ','เพอร์ซิวาล':'ເພີຊີວານ','ผู้ภักดี':'ຜູ້ພັກດີ','มือสังหาร':'ມືສັງຫານ','มอร์กานา':'ມໍການາ','สมุนร้าย':'ລູກນ້ອງຮ້າຍ',
+'หนูกินชีส':'ໜູກິນຊີດ','หนูเมา':'ໜູເມົາ','หนู':'ໜູ','แวร์วูล์ฟ':'ແວວູຟ','อาวาลอน':'ອາວາລອນ',
+'หมาป่าซ่อนในหมู่บ้าน คืนล่า เช้าโหวต':'ໝາປ່າຊ່ອນໃນໝູ່ບ້ານ ກາງຄືນລ່າ ເຊົ້າໂຫວດ','ฝ่ายดีกับฝ่ายร้ายแย่งชิงภารกิจ':'ຝ່າຍດີກັບຝ່າຍຮ້າຍແຍ່ງຊິງພາລະກິດ','ใครแอบกินชีสตอนทุกคนหลับ?':'ໃຜແອບກິນຊີດຕອນທຸກຄົນນອນ?','ใครคือผู้แฝงตัวที่ไม่รู้คำตอบ?':'ໃຜຄືຜູ້ແຝງຕົວທີ່ບໍ່ຮູ້ຄຳຕອບ?',
+'ตั้งค่าเกม':'ຕັ້ງຄ່າເກມ','เวลาต่อคน (วินาที)':'ເວລາຕໍ່ຄົນ (ວິນາທີ)','จำนวนรอบ':'ຈຳນວນຮອບ','หมวดคำ':'ໝວດຄຳ','สถานที่':'ສະຖານທີ່','สัตว์':'ສັດ','บุคคล':'ບຸກຄົນ','ประเทศ':'ປະເທດ','สิ่งของ':'ສິ່ງຂອງ',
+'คุณคือผู้แฝงตัว!':'ເຈົ້າຄືຜູ້ແຝງຕົວ!','คุณไม่รู้คำตอบ พยายามกลมกลืนไปกับคนอื่น':'ເຈົ້າບໍ່ຮູ້ຄຳຕອບ ພະຍາຍາມກົມກຽວກັບຄົນອື່ນ','หมวด: ':'ໝວດ: ','จำนวนคำ: ':'ຈຳນວນຄຳ: ','งานของคุณที่นี่: ':'ວຽກຂອງເຈົ້າຢູ່ບ່ອນນີ້: ',
+'อ่านคำของคุณ แล้วเตรียมใบ้':'ອ່ານຄຳຂອງເຈົ້າ ແລ້ວກຽມໃບ້','ตาของ ':'ຕາຂອງ ','ถึงตาคุณ! ใบ้เลย':'ຮອດຕາເຈົ້າ! ໃບ້ເລີຍ','รอบ ':'ຮອບ ','ข้ามตา':'ຂ້າມຕາ','ถัดไป: ':'ຕໍ່ໄປ: ',
+'โหวตหาผู้แฝงตัว':'ໂຫວດຫາຜູ້ແຝງຕົວ','ผู้แฝงตัวกำลังเดาคำตอบ…':'ຜູ້ແຝງຕົວກຳລັງເດົາຄຳຕອບ…','พิมพ์คำตอบที่คิดว่าใช่':'ພິມຄຳຕອບທີ່ຄິດວ່າແມ່ນ','ส่งคำตอบ':'ສົ່ງຄຳຕອບ',
+'จับผู้แฝงตัวได้! ฝ่ายผู้เล่นชนะ':'ຈັບຜູ້ແຝງຕົວໄດ້! ຝ່າຍຜູ້ຫຼິ້ນຊະນະ','ผู้แฝงตัวเดาถูก! ผู้แฝงตัวชนะ':'ຜູ້ແຝງຕົວເດົາຖືກ! ຜູ້ແຝງຕົວຊະນະ','ผู้แฝงตัวเดาผิด! ฝ่ายผู้เล่นชนะ':'ຜູ້ແຝງຕົວເດົາຜິດ! ຝ່າຍຜູ້ຫຼິ້ນຊະນະ',
+'ผู้แฝงตัว: ':'ຜູ້ແຝງຕົວ: ','คำตอบ: ':'ຄຳຕອບ: ','คำที่เดา: ':'ຄຳທີ່ເດົາ: ','ผู้แฝงตัว':'ຜູ້ແຝງຕົວ',
+'ตั้งค่า':'ຕັ້ງຄ່າ','เสียงเอฟเฟกต์':'ສຽງເອັບເຟັກ','เพลงพื้นหลัง':'ເພງພື້ນຫຼັງ','เปิดอยู่':'ເປີດຢູ່','ปิดอยู่':'ປິດຢູ່','ติดตั้งแอป':'ຕິດຕັ້ງແອັບ',
+'iPhone: แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”':'iPhone: ແຕະປຸ່ມແຊຣ໌ ແລ້ວເລືອກ “ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ”',
+'Android: เมนู ⋮ ของ Chrome → “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”':'Android: ເມນູ ⋮ ຂອງ Chrome → “ຕິດຕັ້ງແອັບ” ຫຼື “ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ”'
+};
+RULES.ww.push('โฮสต์เลือกบทบาทเสริมในล็อบบี้ได้ (ผู้หยั่งรู้ บอดี้การ์ด ผู้ปิดปาก คนถึก นายพราน ช่างฟอกหนัง ลูกหมาป่า) หมาป่ามีจำนวนตามผู้เล่น กลางคืนบทบาทพิเศษทำตามลำดับ แล้วหมาป่าช่วยกันเลือกเหยื่อคนเดียวกัน ช่างฟอกหนังชนะถ้าถูกกำจัด');RL.ww.push('ໂຮສເລືອກບົດບາດເສີມໃນລັອບບີ້ໄດ້ (ຜູ້ຫຍັ່ງຮູ້ ບອດີ້ການ໌ດ ຜູ້ປິດປາກ ຄົນຖຶກ ນາຍພານ ຊ່າງຟອກໜັງ ລູກໝາປ່າ) ໝາປ່າມີຈຳນວນຕາມຜູ້ຫຼິ້ນ ກາງຄືນບົດບາດພິເສດເຮັດຕາມລຳດັບ ແລ້ວໝາປ່າຊ່ວຍກັນເລືອກເຫຍື່ອຄົນດຽວກັນ ຊ່າງຟອກໜັງຊະນະຖ້າຖືກກຳຈັດ');RULES.av.push('เมื่อฝ่ายดีทำภารกิจสำเร็จ 3 ครั้ง มือสังหารยังพลิกเกมชนะได้ ถ้าเลือกเมอร์ลินถูก เพอร์ซิวาลเห็นแค่ 2 คนที่อาจเป็นเมอร์ลินหรือมอร์กานา แต่ไม่รู้ว่าใครเป็นใคร');RL.av.push('ເມື່ອຝ່າຍດີເຮັດພາລະກິດສຳເລັດ 3 ຄັ້ງ ມືສັງຫານຍັງພິກເກມຊະນະໄດ້ ຖ້າເລືອກເມີລິນຖືກ ເພີຊີວານເຫັນພຽງ 2 ຄົນທີ່ອາດເປັນເມີລິນຫຼືມໍການາ ແຕ່ບໍ່ຮູ້ວ່າໃຜເປັນໃຜ');
+RULES.pm=['เกมสุ่มบทบาทใหม่ทุกครั้ง ไม่มีใครเป็นบทบาทเดิมตายตัว: 1 คนเป็น "คนตอบ" 1 คนเป็น "ผู้บงการ" ที่แฝงตัวอยู่ในกลุ่ม ที่เหลือเป็น "นักเดา"','คนตอบและผู้บงการเห็นคำลับ นักเดาไม่เห็น ทุกคนรู้ว่าใครเป็นคนตอบ แต่คนตอบไม่รู้ว่าใครเป็นผู้บงการ','นักเดาช่วยกันถามคำถามเพื่อเดาคำลับ (พูดในห้องเสียงหรือพิมพ์แชท) คนตอบตอบได้แค่ "ใช่" หรือ "ไม่ใช่" โดยกดปุ่มให้ทุกคนเห็น','ผู้บงการเห็นคำลับด้วย คอยชี้ทางให้ทีมเดาถูกแบบแนบเนียน แต่ห้ามให้ใครจับได้ว่าตัวเองรู้คำลับ','เกมไม่มีเวลา เมื่อมีเพื่อนพูดคำลับถูก คนตอบกดปุ่ม "มีคนตอบถูกแล้ว" เกมจะเข้าสู่ช่วงโหวต','ช่วงโหวตมีเวลา 1 นาที ทุกคน (ยกเว้นคนตอบ) โหวตหาผู้บงการ ถ้าจับได้ ฝ่ายนักเดาชนะ ถ้าจับไม่ได้ ผู้บงการกับคนตอบชนะ'];RL.pm=['ເກມສຸ່ມບົດບາດໃໝ່ທຸກຄັ້ງ ບໍ່ມີໃຜເປັນບົດບາດເດີມຕາຍຕົວ: 1 ຄົນເປັນ "ຄົນຕອບ" 1 ຄົນເປັນ "ຜູ້ບົງການ" ທີ່ແຝງຕົວຢູ່ໃນກຸ່ມ ທີ່ເຫຼືອເປັນ "ນັກເດົາ"','ຄົນຕອບແລະຜູ້ບົງການເຫັນຄຳລັບ ນັກເດົາບໍ່ເຫັນ ທຸກຄົນຮູ້ວ່າໃຜເປັນຄົນຕອບ ແຕ່ຄົນຕອບບໍ່ຮູ້ວ່າໃຜເປັນຜູ້ບົງການ','ນັກເດົາຊ່ວຍກັນຖາມຄຳຖາມເພື່ອເດົາຄຳລັບ (ເວົ້າໃນຫ້ອງສຽງ ຫຼື ພິມແຊັດ) ຄົນຕອບຕອບໄດ້ແຕ່ "ແມ່ນ" ຫຼື "ບໍ່ແມ່ນ" ໂດຍກົດປຸ່ມໃຫ້ທຸກຄົນເຫັນ','ຜູ້ບົງການເຫັນຄຳລັບນຳ ຄອຍຊີ້ທາງໃຫ້ທີມເດົາຖືກແບບແນບນຽນ ແຕ່ຫ້າມໃຫ້ໃຜຈັບໄດ້ວ່າຕົນເອງຮູ້ຄຳລັບ','ເກມບໍ່ມີເວລາ ເມື່ອມີໝູ່ເວົ້າຄຳລັບຖືກ ຄົນຕອບກົດປຸ່ມ "ມີຄົນຕອບຖືກແລ້ວ" ເກມຈະເຂົ້າສູ່ຊ່ວງໂຫວດ','ຊ່ວງໂຫວດມີເວລາ 1 ນາທີ ທຸກຄົນ (ຍົກເວັ້ນຄົນຕອບ) ໂຫວດຫາຜູ້ບົງການ ຖ້າຈັບໄດ້ ຝ່າຍນັກເດົາຊະນະ ຖ້າຈັບບໍ່ໄດ້ ຜູ້ບົງການກັບຄົນຕອບຊະນະ'];
+Object.assign(LO,{"ผู้บงการ": "ຜູ້ບົງການ", "คนตอบ": "ຄົນຕອບ", "นักเดา": "ນັກເດົາ", "คุณคือคนตอบ": "ເຈົ້າຄືຄົນຕອບ", "คุณคือผู้บงการ (ลับ!)": "ເຈົ້າຄືຜູ້ບົງການ (ລັບ!)", "คุณคือนักเดา": "ເຈົ້າຄືນັກເດົາ", "ถามคำถามที่ตอบ ใช่/ไม่ใช่ ได้ เพื่อเดาคำลับ": "ຖາມຄຳຖາມທີ່ຕອບ ແມ່ນ/ບໍ່ແມ່ນ ໄດ້ ເພື່ອເດົາຄຳລັບ", "ชี้ทางให้ทีมเดาถูกแบบแนบเนียน อย่าให้ใครจับได้ว่าคุณรู้คำลับ": "ຊີ້ທາງໃຫ້ທີມເດົາຖືກແບບແນບນຽນ ຢ່າໃຫ້ໃຜຈັບໄດ້ວ່າເຈົ້າຮູ້ຄຳລັບ", "ตอบได้แค่ ใช่ หรือ ไม่ใช่ · คุณไม่รู้ว่าใครคือผู้บงการ": "ຕອບໄດ້ແຕ່ ແມ່ນ ຫຼື ບໍ່ແມ່ນ · ເຈົ້າບໍ່ຮູ້ວ່າໃຜຄືຜູ້ບົງການ", "คำตอบที่ผ่านมา": "ຄຳຕອບທີ່ຜ່ານມາ", "ยังไม่มีคำตอบ": "ຍັງບໍ່ມີຄຳຕອບ", "มีคนตอบถูกแล้ว (จบรอบเดา)": "ມີຄົນຕອບຖືກແລ້ວ (ຈົບຮອບເດົາ)", "โหวตหาผู้บงการ": "ໂຫວດຫາຜູ້ບົງການ", "คนตอบไม่ต้องโหวต รอดูผล": "ຄົນຕອບບໍ່ຕ້ອງໂຫວດ ລໍຖ້າເບິ່ງຜົນ", "จับผู้บงการได้! ฝ่ายนักเดาชนะ": "ຈັບຜູ້ບົງການໄດ້! ຝ່າຍນັກເດົາຊະນະ", "ผู้บงการรอดตัว! ผู้บงการกับคนตอบชนะ": "ຜູ້ບົງການລອດຕົວ! ຜູ້ບົງການກັບຄົນຕອບຊະນະ", "คำลับ": "ຄຳລັບ", "เหลือเวลาโหวต (วินาที)": "ເຫຼືອເວລາໂຫວດ (ວິນາທີ)", "ยุบห้อง": "ຍຸບຫ້ອງ", "ยุบห้องนี้? ทุกคนจะถูกส่งกลับหน้าหลัก": "ຍຸບຫ້ອງນີ້? ທຸກຄົນຈະຖືກສົ່ງກັບໜ້າຫຼັກ", "ยกเลิกเกม": "ຍົກເລີກເກມ", "ยกเลิกเกมนี้แล้วกลับล็อบบี้?": "ຍົກເລີກເກມນີ້ແລ້ວກັບລັອບບີ້?", "เริ่มเกมใหม่ (สุ่มบทบาทใหม่)": "ເລີ່ມເກມໃໝ່ (ສຸ່ມບົດບາດໃໝ່)", "โฮสต์ยุบห้องแล้ว": "ໂຮສຍຸບຫ້ອງແລ້ວ", "เวลานอนต่อรอบ (วินาที)": "ເວລານອນຕໍ່ຮອບ (ວິນາທີ)", "ผลไม้": "ໝາກໄມ້", "หนังดัง": "ໜັງດັງ", "อนิเมะ": "ອະນິເມະ", "เกม": "ເກມ", "ยี่ห้อรถ": "ຍີ່ຫໍ້ລົດ", "ขนม": "ເຂົ້າໜົມ", "ยูทูบเบอร์": "ຢູທູບເບີ", "ความรู้ทั่วไป": "ຄວາມຮູ້ທົ່ວໄປ"});
+Object.assign(LO,{"แชทรวม": "ແຊັດລວມ", "ออนไลน์": "ອອນລາຍ", "หาเพื่อนเล่นได้ที่นี่ ทุกคนในแอปเห็นข้อความนี้": "ຫາໝູ່ຫຼິ້ນໄດ້ບ່ອນນີ້ ທຸກຄົນໃນແອັບເຫັນຂໍ້ຄວາມນີ້", "ยังไม่มีข้อความ ทักทายหาเพื่อนเล่นได้เลย": "ຍັງບໍ່ມີຂໍ້ຄວາມ ທັກທາຍຫາໝູ່ຫຼິ້ນໄດ້ເລີຍ", "ส่งต่อหัวห้อง": "ສົ່ງຕໍ່ຫົວຫ້ອງ", "ส่งหัวห้องให้ใคร?": "ສົ່ງຫົວຫ້ອງໃຫ້ໃຜ?", "ส่งหัวห้องให้ ": "ສົ່ງຫົວຫ້ອງໃຫ້ ", "ส่งหัวห้อง": "ສົ່ງຫົວຫ້ອງ", "ไม่มีผู้เล่นคนอื่นที่ออนไลน์": "ບໍ່ມີຜູ້ຫຼິ້ນຄົນອື່ນທີ່ອອນລາຍ", "ผู้เล่นคนนี้ออฟไลน์": "ຜູ້ຫຼິ້ນຄົນນີ້ອອບລາຍ", "คุณเป็นโฮสต์แล้ว": "ເຈົ້າເປັນໂຮສແລ້ວ", " เป็นโฮสต์คนใหม่": " ເປັນໂຮສຄົນໃໝ່", "รับหัวห้องไม่สำเร็จ": "ຮັບຫົວຫ້ອງບໍ່ສຳເລັດ", "ส่งหัวห้องไม่สำเร็จ": "ສົ່ງຫົວຫ້ອງບໍ່ສຳເລັດ", "ออกจากห้อง? ระบบจะส่งหัวห้องให้ ": "ອອກຈາກຫ້ອງ? ລະບົບຈະສົ່ງຫົວຫ້ອງໃຫ້ ", " ทันที": " ທັນທີ", "ส่งเร็วเกินไป": "ສົ່ງໄວເກີນໄປ", "ส่งไม่ได้": "ສົ່ງບໍ່ໄດ້", "กำลังเชื่อมต่อใหม่…": "ກຳລັງເຊື່ອມຕໍ່ໃໝ່…"});
+Object.assign(LO,{"ถามใช่/ไม่ใช่ให้เจอคำลับ ระวังผู้บงการที่แอบชี้ทาง": "ຖາມແມ່ນ/ບໍ່ແມ່ນໃຫ້ເຈິຄຳລັບ ລະວັງຜູ້ບົງການທີ່ແອບຊີ້ທາງ", "คนตอบคือ ": "ຄົນຕອບຄື ", "(คุณ)": "(ເຈົ້າ)", " (คุณ)": " (ເຈົ້າ)", "ไม่ใช่": "ບໍ່ແມ່ນ", "ใช่": "ແມ່ນ", "หายเมื่อคนส่งออก": "ຫາຍເມື່ອຄົນສົ່ງອອກ", "หาเพื่อนเล่นได้ที่นี่ ทุกคนในแอปเห็นข้อความนี้ · ข้อความหายเมื่อคนส่งออก": "ຫາໝູ່ຫຼິ້ນໄດ້ບ່ອນນີ້ ທຸກຄົນໃນແອັບເຫັນຂໍ້ຄວາມນີ້ · ຂໍ້ຄວາມຫາຍເມື່ອຄົນສົ່ງອອກ"});
+Object.assign(LO,{"ไม่ใช่การแบน เข้าร่วมใหม่ได้ด้วยรหัสห้องเดิมเมื่อห้องกลับมาที่ล็อบบี้": "ບໍ່ແມ່ນການແບນ ເຂົ້າຮ່ວມໃໝ່ໄດ້ດ້ວຍລະຫັດຫ້ອງເດີມເມື່ອຫ້ອງກັບມາທີ່ລັອບບີ້", "จึงถูกนำออกจากเกม ถ้าเกมยังเล่นอยู่ กดเข้าห้องอีกครั้งเพื่อกลับเข้าเกมเดิมได้ภายใน 10 นาที": "ຈຶ່ງຖືກນຳອອກຈາກເກມ ຖ້າເກມຍັງຫຼິ້ນຢູ່ ກົດເຂົ້າຫ້ອງອີກຄັ້ງເພື່ອກັບເຂົ້າເກມເດີມໄດ້ພາຍໃນ 10 ນາທີ"});
+Object.assign(LO,{" เน็ตหลุด กำลังรอเชื่อมต่อใหม่…": " ເນັດຫຼຸດ ກຳລັງລໍຖ້າເຊື່ອມຕໍ່ໃໝ່…", " กลับมาเชื่อมต่อแล้ว": " ກັບມາເຊື່ອມຕໍ່ແລ້ວ", "เน็ตหลุดการเชื่อมต่อ กำลังเชื่อมต่อใหม่…": "ເນັດຫຼຸດການເຊື່ອມຕໍ່ ກຳລັງເຊື່ອມຕໍ່ໃໝ່…", "เชื่อมต่อใหม่แล้ว": "ເຊື່ອມຕໍ່ໃໝ່ແລ້ວ", "ไม่ใช่การแบน เข้าร่วมใหม่ได้ด้วยรหัสห้องเดิม": "ບໍ່ແມ່ນການແບນ ເຂົ້າຮ່ວມໃໝ່ໄດ້ດ້ວຍລະຫັດຫ້ອງເດີມ", "คุณหลุดการเชื่อมต่อ": "ເຈົ້າຫຼຸດການເຊື່ອມຕໍ່", "จึงถูกนำออกจากเกม เข้าร่วมใหม่ได้ถ้าห้องยังอยู่ในล็อบบี้": "ຈຶ່ງຖືກນຳອອກຈາກເກມ ເຂົ້າຮ່ວມໃໝ່ໄດ້ຖ້າຫ້ອງຍັງຢູ່ໃນລັອບບີ້", "เข้าห้องอีกครั้ง": "ເຂົ້າຫ້ອງອີກຄັ້ງ", " ออกจากห้อง? (ไม่ใช่การแบน เข้าใหม่ได้)": " ອອກຈາກຫ້ອງ? (ບໍ່ແມ່ນການແບນ ເຂົ້າໃໝ່ໄດ້)"});
+Object.assign(LO,{'ออกจากห้อง':'ອອກຈາກຫ້ອງ','ยืนยัน':'ຢືນຢັນ','เตะผู้เล่น':'ເຕະຜູ້ຫຼິ້ນ'});
+Object.assign(LO,{'แม่มด':'ແມ່ມົດ','นายพราน':'ນາຍພານ','ช่างฟอกหนัง':'ຊ່າງຟອກໜັງ','ลูกหมาป่า':'ລູກໝາປ່າ','ชาวบ้านชนะ!':'ຊາວບ້ານຊະນະ!','ช่างฟอกหนังชนะ!':'ຊ່າງຟອກໜັງຊະນະ!',' ถูกฆ่า':' ຖືກຂ້າ','นายพรานยิง ':'ນາຍພານຍິງ ','นายพรานยิง!':'ນາຍພານຍິງ!','นายพรานกำลังยิง':'ນາຍພານກຳລັງຍິງ','นายพราน: เลือกคนที่จะยิง':'ນາຍພານ: ເລືອກຄົນທີ່ຈະຍິງ','นายพรานกำลังเลือกคนที่จะยิง…':'ນາຍພານກຳລັງເລືອກຄົນທີ່ຈະຍິງ…','บทบาทในเกม':'ບົດບາດໃນເກມ','ใช้ยาช่วย ':'ໃຊ້ຢາຊ່ວຍ ','ยาช่วยหมดแล้ว':'ຢາຊ່ວຍໝົດແລ້ວ','ยาพิษหมดแล้ว':'ຢາພິດໝົດແລ້ວ','ยาพิษ เลือกคนที่จะกำจัด':'ຢາພິດ ເລືອກຄົນທີ່ຈະກຳຈັດ','ไม่ทำอะไร / จบตา':'ບໍ່ເຮັດຫຍັງ / ຈົບຕາ','แม่มด: หมาป่าเลือก ':'ແມ່ມົດ: ໝາປ່າເລືອກ ','เลือกบทบาทเสริมได้ ที่เหลือเป็นชาวบ้าน':'ເລືອກບົດບາດເສີມໄດ້ ທີ່ເຫຼືອເປັນຊາວບ້ານ',' ตัว (ตามจำนวนผู้เล่น) · ':' ໂຕ (ຕາມຈຳນວນຜູ້ຫຼິ້ນ) · ','บทบาทเกินจำนวนผู้เล่น ตัดบทบาทท้ายๆ ออกอัตโนมัติ':'ບົດບາດເກີນຈຳນວນຜູ້ຫຼິ້ນ ຕັດບົດບາດທ້າຍໆອອກອັດຕະໂນມັດ',
+'ทุกคืนตื่นมาพร้อมหมาป่าตัวอื่น แล้วช่วยกันเลือกคนที่จะกำจัด':'ທຸກຄືນຕື່ນມາພ້ອມໝາປ່າໂຕອື່ນ ແລ້ວຊ່ວຍກັນເລືອກຄົນທີ່ຈະກຳຈັດ','หาหมาป่าให้เจอแล้วโหวตกำจัดพวกมัน':'ຫາໝາປ່າໃຫ້ເຈີແລ້ວໂຫວດກຳຈັດພວກມັນ','คุณเกลียดงานและชีวิตตัวเอง คุณชนะถ้าถูกกำจัด':'ເຈົ້າກຽດງານແລະຊີວິດຕົນເອງ ເຈົ້າຊະນະຖ້າຖືກກຳຈັດ','ทุกคืนเลือก 1 คนเพื่อรู้ว่าเป็นชาวบ้านหรือหมาป่า':'ທຸກຄືນເລືອກ 1 ຄົນເພື່ອຮູ້ວ່າເປັນຊາວບ້ານຫຼືໝາປ່າ','ทุกคืนเลือก 1 คนที่จะพูดไม่ได้ในวันถัดไป':'ທຸກຄືນເລືອກ 1 ຄົນທີ່ຈະເວົ້າບໍ່ໄດ້ໃນມື້ຖັດໄປ','ถ้าหมาป่าพยายามกำจัดคุณ คุณจะไม่ตายจนกว่าจะถึงคืนถัดไป':'ຖ້າໝາປ່າພະຍາຍາມກຳຈັດເຈົ້າ ເຈົ້າຈະບໍ່ຕາຍຈົນກວ່າຈະຮອດຄືນຖັດໄປ','ตื่นกับหมาป่าทุกคืน ถ้าคุณถูกกำจัด คืนถัดไปหมาป่ากำจัดได้ 2 คน':'ຕື່ນກັບໝາປ່າທຸກຄືນ ຖ້າເຈົ້າຖືກກຳຈັດ ຄືນຖັດໄປໝາປ່າກຳຈັດໄດ້ 2 ຄົນ','ทุกคืนเลือก 1 คนที่คืนนั้นจะไม่ถูกหมาป่ากำจัด':'ທຸກຄືນເລືອກ 1 ຄົນທີ່ຄືນນັ້ນຈະບໍ່ຖືກໝາປ່າກຳຈັດ','ถ้าคุณถูกกำจัด คุณยิงกำจัดอีกคนได้ทันที':'ຖ້າເຈົ້າຖືກກຳຈັດ ເຈົ້າຍິງກຳຈັດອີກຄົນໄດ້ທັນທີ',' เป็นหมาป่า':' ເປັນໝາປ່າ',' ไม่ใช่หมาป่า':' ບໍ່ແມ່ນໝາປ່າ','ผลที่ส่องดู':'ຜົນທີ່ສ່ອງເບິ່ງ','เลือกเหยื่อร่วมกัน (ต้องเลือกคนเดียวกัน)':'ເລືອກເຫຍື່ອຮ່ວມກັນ (ຕ້ອງເລືອກຄົນດຽວກັນ)','เลือกคนที่จะส่องดู':'ເລືອກຄົນທີ່ຈະສ່ອງເບິ່ງ','เลือกคนที่จะปกป้อง':'ເລືອກຄົນທີ່ຈະປົກປ້ອງ','เลือกคนที่จะปิดปากพรุ่งนี้':'ເລືອກຄົນທີ່ຈະປິດປາກມື້ອື່ນ','ผู้หยั่งรู้':'ຜູ້ຫຍັ່ງຮູ້','บอดี้การ์ด':'ບອດີ້ການ໌ດ','ผู้ปิดปาก':'ຜູ້ປິດປາກ','คนถึก':'ຄົນຖຶກ','ถึงตาคุณ':'ເຖິງຕາເຈົ້າ',' ถูกปิดปาก วันนี้พูดไม่ได้':' ຖືກປິດປາກ ມື້ນີ້ເວົ້າບໍ່ໄດ້','ฝ่ายร้ายชนะ!':'ຝ່າຍຮ້າຍຊະນະ!','ฝ่ายดีชนะ!':'ຝ່າຍດີຊະນະ!','มือสังหารเลือก ':'ມືສັງຫານເລືອກ ','คุณคือมือสังหาร! เลือกคนที่คิดว่าเป็นเมอร์ลิน':'ເຈົ້າຄືມືສັງຫານ! ເລືອກຄົນທີ່ຄິດວ່າເປັນເມີລິນ','ฝ่ายดีทำภารกิจสำเร็จ 3 ครั้ง มือสังหารกำลังเลือกเมอร์ลิน…':'ຝ່າຍດີເຮັດພາລະກິດສຳເລັດ 3 ຄັ້ງ ມືສັງຫານກຳລັງເລືອກເມີລິນ…','ข้ามเวลาคุย':'ຂ້າມເວລາລົມ','เวลาคุยกัน':'ເວລາລົມກັນ','เวลาโหวต':'ເວລາໂຫວດ','โหวตกำจัดคนในหมู่บ้าน':'ໂຫວດກຳຈັດຄົນໃນໝູ່ບ້ານ','หมาป่ากำลังเลือกเหยื่อ':'ໝາປ່າກຳລັງເລືອກເຫຍື່ອ','หมาป่าเลือกเหยื่อแล้ว':'ໝາປ່າເລືອກເຫຍື່ອແລ້ວ','เลือกเหยื่อ (เฉพาะหมาป่า)':'ເລືອກເຫຍື່ອ (ສະເພາະໝາປ່າ)','เลือกเหยื่อแล้ว':'ເລືອກເຫຍື່ອແລ້ວ','เมื่อคืนนี้ไม่มีใครตาย':'ເມື່ອຄືນນີ້ບໍ່ມີໃຜຕາຍ','เมื่อคืนนี้ ':'ເມື່ອຄືນນີ້ ',' ถูกหมาป่าฆ่า':' ຖືກໝາປ່າຂ້າ','ชาวบ้านโหวตกำจัด ':'ຊາວບ້ານໂຫວດກຳຈັດ ','โหวตแล้วไม่มีใครถูกกำจัด':'ໂຫວດແລ້ວບໍ່ມີໃຜຖືກກຳຈັດ','คุณถูกกำจัดแล้ว ดูเกมต่อได้':'ເຈົ້າຖືກກຳຈັດແລ້ວ ເບິ່ງເກມຕໍ່ໄດ້','ชาวบ้านชนะ!':'ຊາວບ້ານຊະນະ!','หมาป่าชนะ!':'ໝາປ່າຊະນະ!','กลางวันที่ ':'ກາງເວັນທີ ','ข้ามโหวต (ไม่กำจัดใคร)':'ຂ້າມໂຫວດ (ບໍ່ກຳຈັດໃຜ)','คุณเลือกโหวตแล้ว':'ເຈົ້າເລືອກໂຫວດແລ້ວ','แตะคนอื่นเพื่อเปลี่ยน':'ແຕະຄົນອື່ນເພື່ອປ່ຽນ','กษัตริย์รอบนี้':'ກະສັດຮອບນີ້','คุณคือกษัตริย์รอบนี้':'ເຈົ້າຄືກະສັດຮອບນີ້','ทีมภารกิจกำลังเดินทาง…':'ທີມພາລະກິດກຳລັງເດີນທາງ…','เลือกดูเวลาตื่นของผู้เล่นได้ 1 คน':'ເລືອກເບິ່ງເວລາຕື່ນຂອງຜູ້ຫຼິ້ນໄດ້ 1 ຄົນ','ตื่นคนเดียว เลือกดูเวลาตื่นของผู้เล่น 1 คน':'ຕື່ນຄົນດຽວ ເລືອກເບິ່ງເວລາຕື່ນຂອງຜູ້ຫຼິ້ນ 1 ຄົນ','ผลที่ดู: ':'ຜົນທີ່ເບິ່ງ: '});
+Object.keys(RULES).forEach(g=>RULES[g].forEach((r,i)=>LO[r]=RL[g][i]));APPR.forEach((r,i)=>LO[r]=APPL[i]);
+Object.values(IMD.pl).forEach(x=>x.split('|')[4].split(',').forEach(j=>{const[a,b]=j.split('/');LO[a]=b}));
+const REN={'หมาป่า':'Werewolf','ลูกหมาป่า':'Wolf Cub','ชาวบ้าน':'Villager','ผู้หยั่งรู้':'Seer','บอดี้การ์ด':'Bodyguard','ผู้ปิดปาก':'Spellcaster','คนถึก':'Tough Guy','นายพราน':'Hunter','ช่างฟอกหนัง':'Tanner','แม่มด':'Witch','เมอร์ลิน':'Merlin','เพอร์ซิวาล':'Percival','ผู้ภักดี':'Loyal Servant','มือสังหาร':'Assassin','มอร์กานา':'Morgana','สมุนร้าย':'Minion'},RLO=[];
+Object.keys(REN).forEach(k=>{if(LO[k])RLO.push([LO[k],REN[k]]);LO[k]=REN[k]});
+Object.assign(LO,{'คุณถูกเตะออกจากห้อง':'ເຈົ້າຖືກເຕະອອກຈາກຫ້ອງ','คุณหลุดการเชื่อมต่อ จึงถูกนำออกจากเกม':'ເຈົ້າຫຼຸດການເຊື່ອມຕໍ່ ຈຶ່ງຖືກນຳອອກຈາກເກມ',' ถูกเตะออกจากห้อง':' ຖືກເຕະອອກຈາກຫ້ອງ',' หลุดการเชื่อมต่อ ถูกนำออกจากเกม':' ຫຼຸດການເຊື່ອມຕໍ່ ຖືກນຳອອກຈາກເກມ',' ออกจากเกมแล้ว':' ອອກຈາກເກມແລ້ວ',' ออกจากเกม จึงจบเกมและกลับล็อบบี้':' ອອກຈາກເກມ ຈຶ່ງຈົບເກມ ແລະ ກັບລັອບບີ້','เตะ ':'ເຕະ ',' ออกจากห้อง?':' ອອກຈາກຫ້ອງ?','เปลี่ยนกษัตริย์':'ປ່ຽນກະສັດ','ทีมไม่ผ่าน ส่งต่อกษัตริย์':'ທີມບໍ່ຜ່ານ ສົ່ງຕໍ່ກະສັດ'});
+RLO.push(['ບອດີ້ການ','Bodyguard']);
+RLO.sort((a,b)=>b[0].length-a[0].length);
+const RLM=new Map(RLO),RLR=new RegExp(RLO.map(x=>x[0]).join('|'),'g'),isLao=c=>!!c&&/[\u0E80-\u0EFF]/.test(c);
+const LK=Object.keys(LO).sort((a,b)=>b.length-a.length);
+const trS=h=>{if(!/[\u0E00-\u0E7F]/.test(h))return h;for(const k of LK)h=h.split(k).join(LO[k]);return h.replace(RLR,(m,o,s)=>(isLao(s[o-1])?' ':'')+RLM.get(m)+(isLao(s[o+m.length])?' ':''))};
+const tr=h=>{if(LANG!='lo')return h;return h.replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/g,x=>x[0]=='<'?x.replace(/\b(placeholder|title|alt|aria-label)=("[^"]*"|'[^']*')/g,(a,k,v)=>k+'='+trS(v)):trS(x))};
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let me,mc=null,isHost=false,code='',S=null,V=null,err='',show=false,busy='',net=true,page='home',rg='ww',NM='',JC='',ct,LANG='th',rm=false;
+try{me=localStorage.pgid||(localStorage.pgid=Math.random().toString(36).slice(2,9));NM=localStorage.pgnm||'';LANG=localStorage.pglang||'th'}catch(_){me=Math.random().toString(36).slice(2,9)}
+{const q=new URLSearchParams(location.search).get('r');if(q){JC=q.toUpperCase().slice(0,4);page='join'}}
+const bt=(txt,ic,m,cl='',d)=>`<button class="btn ${cl}" ${d?'disabled':''} onclick='send(${JSON.stringify(m)})'>${ic?I(ic,18):''}${txt}</button>`;
+function ntf(t,k='w',ms=5200){const o=document.getElementById('nf')||(()=>{const d=document.createElement('div');d.id='nf';document.body.appendChild(d);return d})(),d=document.createElement('div');d.className='nb '+k;d.setAttribute('role','alert');d.innerHTML=`<span>${e(tr(t))}</span><button aria-label="x">×</button>`;d.querySelector('button').onclick=()=>d.remove();o.appendChild(d);while(o.children.length>3)o.firstChild.remove();setTimeout(()=>d.remove(),ms)}
+function toast(t,ms=1600){const d=document.createElement('div');d.className='toast';d.textContent=tr(t);document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+function cp(k){const t=k?`ชวนเล่นปาร์ตี้เกม! ห้อง ${code}\n${location.origin+location.pathname}?r=${code}`:code;try{navigator.clipboard.writeText(t);toast('คัดลอกแล้ว')}catch(_){toast(t)}}
+/* ---------- NETWORK (Firebase Realtime Database) ---------- */
+const R=p=>DB.ref('rooms/'+code+(p?'/'+p:''));
+const pub=(id,o)=>R('v/'+id).set(JSON.stringify(o));
+const send=m=>isHost?onMsg({...m,from:me}):R('in').push(JSON.stringify({...m,from:me}));
+const rejoin=()=>R('in').push(JSON.stringify({t:'join',from:me,name:NM}));
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+let seenOn=false,hostOn=true,lastNt=null;const GT={},GRACE=10000;
+const pres=()=>{try{const r=R('pr/'+me);r.set(true);r.onDisconnect().remove()}catch(_){}},unpres=()=>{try{if(code&&DB)R('pr/'+me).remove()}catch(_){}};
+let wasOff=false;
+if(DB)DB.ref('.info/connected').on('value',s=>{const v=!!s.val();if(v)seenOn=true;net=v||!seenOn;if(!v&&seenOn&&code){wasOff=true;ntf('เน็ตหลุดการเชื่อมต่อ กำลังเชื่อมต่อใหม่…','w',4500)}else if(v&&wasOff){wasOff=false;if(code)ntf('เชื่อมต่อใหม่แล้ว','g',2500)}
+ if(v&&isHost&&S&&code){R('host').once('value').then(sn=>{const h=sn.val()||{};if(h.hid&&h.hid!=me){stepDown();return}R('host').update({on:true});R('host').onDisconnect().update({on:false});push()}).catch(()=>{})}if(v&&code&&(isHost||(V&&V.ph!='gone'&&V.ph!='locked')))pres();draw()});
+function detach(){try{if(code&&DB){R('in').off();R('v/'+me).off();R('host').off();R('pr').off()}}catch(_){}}
+function go(host){
+ NM=NM.trim();if(!NM){err='ใส่ชื่อก่อนนะ';return draw()}
+ try{localStorage.pgnm=NM}catch(_){}
+ if(!DB){err='โหลดระบบเชื่อมต่อไม่ได้ ลองรีเฟรชหรือเปลี่ยนเครือข่าย';return draw()}
+ if(!host&&JC.length!=4){err='ใส่รหัสห้อง 4 ตัว';return draw()}
+ err='';busy=host?'กำลังสร้างห้อง…':'กำลังหาห้อง…';draw();
+ clearTimeout(ct);ct=setTimeout(()=>{if(busy&&!V)cancel('เชื่อมต่อนานเกินไป ลองใหม่อีกครั้ง')},15000);
+ host?mk():jn(JC);
+}
+function loLF(){if(window._lf)return;_lf=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@100..900&display=swap';document.head.appendChild(l)}
+function a11y(){const m={setAud:'เสียง',leave:'ออกจากห้อง',setLang:'ภาษา',cp:'คัดลอก',kick:'เตะ',pickHost:'ส่งต่อหัวห้อง',cancelGame:'ยกเลิกเกม',disband:'ยุบห้อง'};
+ document.querySelectorAll('#app button,#cb,#cp button').forEach(b=>{if(b.getAttribute('aria-label')||b.textContent.trim())return;const f=((b.getAttribute('onclick')||'').match(/[A-Za-z_]+/)||[''])[0];b.setAttribute('aria-label',tr(m[f]||f||'ปุ่ม'))});
+ document.querySelectorAll('input:not([aria-label])').forEach(i=>i.setAttribute('aria-label',i.placeholder||'input'))}
+const gr=()=>S&&S.ph!='lobby'?60000:GRACE;
+const PON=new Set();let TKB=false,HTM=null;
+const svS=()=>{try{if(isHost&&code&&DB&&S)R('state').set(JSON.stringify(S,(k,v)=>k=='tm'?undefined:v))}catch(_){}};
+function hookHost(){
+ R('in').on('child_added',s=>{let m=null;try{m=JSON.parse(s.val())}catch(_){}s.ref.remove();if(m&&S)onMsg(m)});
+ R('pr').on('child_added',s=>{PON.add(s.key);if(GT[s.key]){clearTimeout(GT[s.key]);delete GT[s.key];const p=S&&S.pl.find(x=>x.id==s.key);if(p){S.note={i:(S.note?S.note.i:0)+1,k:'back',n:p.name};push()}}});
+ R('pr').on('child_removed',s=>{const id=s.key;PON.delete(id);if(!S||id==me)return;clearTimeout(GT[id]);const q=S.pl.find(x=>x.id==id);if(q&&!q.host){S.note={i:(S.note?S.note.i:0)+1,k:'lost',n:q.name};push()}GT[id]=setTimeout(()=>{delete GT[id];dropP(id,'drop')},gr())});
+}
+function stepDown(){if(!isHost)return;if(S)clearTimeout(S.tm);Object.keys(GT).forEach(k=>{clearTimeout(GT[k]);delete GT[k]});detach();isHost=false;S=null;V=null;busy='กำลังเชื่อมต่อใหม่…';draw();jn(code)}
+function hostWatch(h){
+ clearTimeout(HTM);if(!code||isHost||!V||!V.pl||V.ph=='gone'||V.ph=='locked')return;
+ if(h.hid==me&&h.on===true){becomeHost();return}
+ if(h.on===false){const i=V.pl.filter(p=>!p.h).findIndex(p=>p.id==me);if(i>=0)HTM=setTimeout(()=>claimHost(h),8000+i*5000)}
+}
+function claimHost(h0){try{R('host').transaction(c=>{if(c&&c.on===false&&c.ep===h0.ep)return{on:true,hid:me,t:Date.now(),ep:(c.ep||0)+1};return},()=>{},false)}catch(_){}}
+function rearm(){if(!S)return;clearTimeout(S.tm);const d=Math.max(0,(S.dl||0)-Date.now()),at=f=>{S.tm=setTimeout(f,d)};
+ if(S.g=='ww'){if(S.ws=='d')at(wEnd);else if(S.ws=='v')at(wTally);else if(S.ws=='n')at(S.kl?wDawn:wAfter);else if(S.ws=='h')at(()=>{S.hq.shift();wRes(S.nx)})}
+ else if(S.g=='cm'){if(S.ph=='night')at(step);else if(S.ph=='day')at(fin)}
+ else if(S.g=='im'){if(S.ph=='talk')at(imStep);else if(S.ph=='ivote')at(imFin)}
+ else if(S.g=='pm'&&S.ph=='pv')at(pmFin)}
+async function becomeHost(){
+ if(isHost||TKB)return;TKB=true;
+ try{
+  const sn=await tmo(R('state').once('value'),8000);let st=null;try{st=JSON.parse(sn.val())}catch(_){}
+  if(!st||!st.pl||!st.pl.some(p=>p.id==me))throw 0;
+  detach();S=st;delete S.tm;S.pl.forEach(p=>p.host=p.id==me);isHost=true;V=null;busy='';
+  hookHost();R('host').on('value',x=>{const h=x.val();if(isHost&&h&&h.hid&&h.hid!=me)stepDown()});
+  R('host').onDisconnect().update({on:false});pres();
+  S.note={i:((S.note&&S.note.i)||0)+1,k:'host',n:NM};
+  rearm();push();toast('คุณเป็นโฮสต์แล้ว',2600);
+  const pr=await tmo(R('pr').once('value'),8000);
+  S.pl.forEach(p=>{if(p.id!=me&&!pr.hasChild(p.id)&&!GT[p.id])GT[p.id]=setTimeout(()=>{delete GT[p.id];dropP(p.id,'drop')},gr())});
+ }catch(_){toast('รับหัวห้องไม่สำเร็จ')}
+ TKB=false;
+}
+async function giveHost(id,leaving){
+ const t=S&&S.pl.find(p=>p.id==id);if(!t)return;if(!PON.has(id))return toast('ผู้เล่นคนนี้ออฟไลน์');
+ clearTimeout(S.tm);Object.keys(GT).forEach(k=>{clearTimeout(GT[k]);delete GT[k]});
+ S.pl.forEach(p=>p.host=p.id==id);S.note={i:((S.note&&S.note.i)||0)+1,k:'host',n:t.name};
+ if(leaving)dropP(me,'left');
+ try{
+  const cur=(await tmo(R('host').once('value'),8000)).val()||{};
+  await tmo(R('state').set(JSON.stringify(S,(k,v)=>k=='tm'?undefined:v)),8000);
+  if(leaving)isHost=false;
+  await tmo(R('host').set({on:true,hid:id,t:Date.now(),ep:(cur.ep||0)+1}),8000);
+  if(leaving)cancel();
+ }catch(_){toast('ส่งหัวห้องไม่สำเร็จ')}
+}
+function pickHost(){const c=(V?V.pl:[]).filter(p=>!p.h&&PON.has(p.id));if(!c.length)return toast('ไม่มีผู้เล่นคนอื่นที่ออนไลน์');
+ const d=document.createElement('div');d.className='mdl';d.innerHTML=`<div class=mb><div class=mt>${e(tr('ส่งหัวห้องให้ใคร?'))}</div><div style="display:grid;gap:8px">${c.map(p=>`<button class=btn data-i="${e(p.id)}">${e(p.name)}</button>`).join('')}<button class=btn>${e(tr('ยกเลิก'))}</button></div></div>`;
+ d.onclick=ev=>{const b=ev.target.closest('button');if(ev.target==d||(b&&!b.dataset.i)){d.remove();return}if(b){const p=c.find(x=>x.id==b.dataset.i);d.remove();ask(tr('ส่งหัวห้องให้ ')+p.name+'?','ส่งหัวห้อง').then(ok=>ok&&giveHost(p.id,false))}};document.body.appendChild(d)}
+/* online count + global chat (rooms/_G) */
+const G={on:0,msgs:[],dr:'',lt:0,open:(()=>{try{return !!localStorage.gOpen}catch(_){return false}})()};let gOn=false;
+function gInit(){if(!DB||gOn)return;gOn=true;try{
+ const O=DB.ref('rooms/_G/online'),C=DB.ref('rooms/_G/chat');
+ DB.ref('.info/connected').on('value',s=>{if(s.val()){const r=O.child(me);r.onDisconnect().remove();r.set(Date.now())}});
+ O.on('value',s=>{G.on=s.numChildren();gUp()},()=>{});
+ C.limitToLast(40).on('child_added',s=>{const v=s.val();if(!v||!v.t)return;if(v.at&&v.at<Date.now()-900000){if(v.u==me)s.ref.remove();return}G.msgs.push({k:s.key,u:v.u,n:String(v.n||'').slice(0,16),t:String(v.t).slice(0,120)});if(G.msgs.length>40)G.msgs.shift();gUp()},()=>{});
+ C.limitToLast(40).on('child_removed',s=>{G.msgs=G.msgs.filter(m=>m.k!=s.key);gUp()},()=>{});
+}catch(_){}}
+window.addEventListener('pagehide',()=>{try{G.msgs.filter(m=>m.u==me).forEach(m=>DB.ref('rooms/_G/chat/'+m.k).remove())}catch(_){}});
+function gUp(){const o=$('#gon');if(o)o.textContent=G.on;if(cT&&cOpen&&V)chat();const l=$('#gml');if(!l)return;
+ l.innerHTML=G.msgs.slice(-30).map(m=>`<div class="mg${m.u==me?' me':''}"><small>${e(m.n)}</small>${e(m.t)}</div>`).join('')||`<div class=mu style="text-align:center;padding:12px">${e(tr('ยังไม่มีข้อความ ทักทายหาเพื่อนเล่นได้เลย'))}</div>`;l.scrollTop=1e6}
+function gSend(id){const i=$('#'+(id||'gi'));const t=((i&&i.value)||G.dr).replace(/\s+/g,' ').trim().slice(0,120);if(!t)return;if(!NM.trim())return toast('ใส่ชื่อก่อนนะ');if(Date.now()-G.lt<2000)return toast('ส่งเร็วเกินไป');G.lt=Date.now();
+ try{const r=DB.ref('rooms/_G/chat').push({u:me,n:NM.trim().slice(0,16),t,at:Date.now()});try{r.onDisconnect().remove()}catch(_){}if(r.catch)r.catch(()=>toast('ส่งไม่ได้'));if(G.msgs.length>=40)DB.ref('rooms/_G/chat/'+G.msgs[0].k).remove()}catch(_){toast('ส่งไม่ได้')}
+ if(i)i.value='';G.dr=''}
+const gCard=()=>`<div class=c><button class=gh onclick="G.open=!G.open;try{localStorage.gOpen=G.open?'1':''}catch(_){}draw()" aria-expanded="${!!G.open}"><b>${I('chat',18)} แชทรวม</b><span class=chip><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4cd37a;margin-right:6px"></span>ออนไลน์ <b id=gon>${G.on}</b> คน ${G.open?'▲':'▼'}</span></button>${G.open?`<div class=mu>หาเพื่อนเล่นได้ที่นี่ ทุกคนในแอปเห็นข้อความนี้ · ข้อความหายเมื่อคนส่งออก</div><div id=gml style="height:200px;overflow:auto;margin:8px 0"></div><div class=row><div class=inp style="flex:1;margin:0"><input id=gi maxlength=120 placeholder="พิมพ์ข้อความ…" value="${e(G.dr)}" oninput="G.dr=this.value" onkeydown="if(event.key=='Enter'){event.stopPropagation();gSend()}"></div><button class="btn p" style="margin:0" onclick="gSend()">${L2('s')}</button></div>`:''}</div>`;
+async function mk(){
+ try{
+  let t=0;
+  do{code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('')}
+  while(++t<5&&(await tmo(R('host').once('value'),8000)).exists());
+  isHost=true;
+  S={g:'ww',ph:'lobby',cfg:{sec:5,rounds:2,cs:12,cats:Object.keys(IMC),roles:['ผู้หยั่งรู้','บอดี้การ์ด']},pl:[{id:me,name:NM,host:true}],team:[],q:'',day:false,over:false,step:0,votes:{}};
+  const h=R('host');await tmo(h.set({on:true,t:Date.now(),hid:me,ep:0}),8000);h.onDisconnect().update({on:false});
+   hookHost();R('host').on('value',x=>{const h=x.val();if(isHost&&h&&h.hid&&h.hid!=me)stepDown()});pres();
+  busy='';push();
+ }catch(x){cancel('สร้างห้องไม่ได้ เชื่อมต่อฐานข้อมูลไม่ได้ ตรวจเน็ตแล้วลองใหม่')}
+}
+async function jn(c0){
+ code=c0;isHost=false;
+ try{
+  const s=await tmo(R('host').once('value'),8000);
+  if(!s.exists())return cancel('ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง');
+  if(s.val().on===false)return cancel('โฮสต์ของห้องนี้ออฟไลน์อยู่ ลองใหม่อีกครั้ง');
+  R('host').on('value',x=>{const h=x.val()||{};hostOn=h.on===true;draw();hostWatch(h)});
+  R('v/'+me).on('value',x=>{const v=x.val();if(!v)return;try{const o=JSON.parse(v);if(o.ph=='gone'&&busy&&!o.b)return;V=o;V.at=Date.now();busy='';if(o.ph=='gone')unpres();draw()}catch(_){}});pres();
+  rejoin();setTimeout(()=>{if(!V&&busy)rejoin()},3000);
+  setTimeout(()=>{if(!V&&busy)cancel('โฮสต์ไม่ตอบสนอง ลองใหม่อีกครั้ง')},10000);
+ }catch(x){cancel('เชื่อมต่อฐานข้อมูลไม่ได้ ตรวจเน็ตแล้วลองใหม่')}
+}
+function rejoin2(){const c=code;cancel();JC=c;go(false)}
+function cancel(m){
+ clearTimeout(ct);if(S)clearTimeout(S.tm);
+ if(!isHost)unpres();lastNt=null;detach();try{if(isHost&&code&&DB)R().remove()}catch(_){}
+ isHost=false;S=null;V=null;busy='';code='';err=m||'';show=false;rm=false;hostOn=true;page='home';draw();
+}
+function ask(m,ok='ยืนยัน',cl='ยกเลิก'){return new Promise(r=>{const d=document.createElement('div');d.className='mdl';d.innerHTML=`<div class=mb role=dialog><div class=mt>${e(tr(m))}</div><div class=row><button class=btn>${e(tr(cl))}</button><button class="btn p">${e(tr(ok))}</button></div></div>`;const b=d.querySelectorAll('button'),z=v=>{d.remove();r(v)};b[0].onclick=()=>z(false);b[1].onclick=()=>z(true);d.onclick=ev=>{if(ev.target==d)z(false)};document.body.appendChild(d)})}
+function disband(){ask('ยุบห้องนี้? ทุกคนจะถูกส่งกลับหน้าหลัก','ยุบห้อง').then(ok=>{if(!ok||!S)return;S.pl.forEach(p=>{if(p.id!=me)pub(p.id,{ph:'gone',why:'closed'})});setTimeout(()=>cancel(),700)})}
+function cancelGame(){ask('ยกเลิกเกมนี้แล้วกลับล็อบบี้?','ยกเลิกเกม').then(ok=>{if(ok)send({t:'back'})})}
+function leave(){if(isHost){const c=S.pl.filter(p=>p.id!=me&&PON.has(p.id));if(!c.length)return disband();return ask('ออกจากห้อง? ระบบจะส่งหัวห้องให้ '+c[0].name+' ทันที','ออกจากห้อง').then(ok=>ok&&giveHost(c[0].id,true))}try{send({t:'leave'})}catch(_){}cancel()}
+function kick(id){const p=V&&V.pl.find(x=>x.id==id);if(!p)return;ask(tr('เตะ ')+p.name+tr(' ออกจากห้อง? (ไม่ใช่การแบน เข้าใหม่ได้)'),'เตะผู้เล่น').then(ok=>{if(ok)send({t:'kick',id})})}
+/* ---------- HOST GAME LOGIC ---------- */
+/* ---------- PLAYER LEAVE / DROP / KICK ---------- */
+function dropP(id,why){
+ if(S)S.ch=(S.ch||[]).filter(x=>x.id!=id);
+ if(!S)return;const i=S.pl.findIndex(p=>p.id==id);if(i<0)return;const x=S.pl[i];if(x.host)return;
+ if(S.ph!='lobby'&&S.ph!='end'&&why=='drop')(S.gone=S.gone||{})[id]={p:x,at:Date.now(),idx:i};
+ S.pl.splice(i,1);
+ if(why!='left')pub(id,{ph:'gone',why});
+ const nt=k=>{S.note={i:(S.note?S.note.i:0)+1,k,n:x.name}};nt(why);
+ if(S.ph=='lobby'||S.ph=='end')return push();
+ const g=S.g,r=x.role;
+ let ab=S.pl.length<MN[g][0];
+ if(g=='av'&&(r=='มือสังหาร'||r=='เมอร์ลิน'))ab=true;
+ if(g=='cm'&&x.thief)ab=true;
+ if(g=='im'&&S.im&&S.im.imp==id)ab=true;
+  if(g=='pm'&&S.pm&&(S.pm.ans==id||S.pm.mp==id))ab=true;
+ if(ab){clearTimeout(S.tm);S.ph='lobby';S.over=false;S.team=[];S.q='';S.votes={};S.ch=[];nt('abort');return push()}
+ if(S.votes){delete S.votes[id];Object.keys(S.votes).forEach(k=>{if(S.votes[k]==id)delete S.votes[k]})}
+ S.team=(S.team||[]).filter(t=>t!=id);
+ if(g=='ww'){
+  if(S.sk)delete S.sk[id];
+  if(S.wk){delete S.wk[id];Object.keys(S.wk).forEach(k=>{S.wk[k]=S.wk[k].filter(v=>v!=id)})}
+  if(S.na)delete S.na[id];
+  S.kills=(S.kills||[]).filter(v=>v!=id);S.hq=(S.hq||[]).filter(v=>v!=id);
+  if(S.pt==id)S.pt=null;if(S.mt==id)S.mt=null;if(S.lp==id)S.lp=null;
+  if(S.over||S.ws=='e')return push();
+  if(wchk())return push();
+  if(S.ws=='h'&&!S.hq.length)return wRes(S.nx);
+  if(S.ws=='v'&&wal().every(y=>S.votes[y.id]))return wTally();
+  if(S.ws=='d'&&Object.keys(S.sk||{}).filter(k=>S.sk[k]).length>wal().length/2)return wEnd();
+  if(S.ws=='n'&&S.nr&&S.nr!='หมาป่า'&&S.na&&wal().filter(y=>ofR(y,S.nr)).every(y=>S.na[y.id])){S.ni++;return wStep()}
+  return push();
+ }
+ if(g=='av'){
+  const reset=()=>{S.q='';S.tl=0;S.pl.forEach(y=>{y.qv=''})};
+  if(S.kg==id){S.kg=S.pl[i%S.pl.length].id;S.team=[];reset()}
+  else if(S.q=='open'){if(!S.team.length)reset();else if(S.team.every(t=>S.pl.find(y=>y.id==t).qv)){S.q='show';avRes()}}
+  return push();
+ }
+ if(g=='cm'){
+  if(S.drunk==id)S.drunk=null;
+  if(S.ph=='day'&&S.pl.every(y=>S.votes[y.id]))return fin();
+  return push();
+ }
+ if(g=='im'&&S.im){
+  S.im.ord=S.im.ord.filter(y=>y!=id);
+  if(S.ph=='ivote'&&S.pl.every(y=>S.votes[y.id]))return imFin();
+  if(S.ph=='talk'&&S.im.t>=0){clearTimeout(S.tm);S.dl=Date.now()+S.cfg.sec*1000;S.tm=setTimeout(imStep,S.cfg.sec*1000)}
+ }
+ push();
+}
+function onMsg(m){
+ const id=m.from;
+ if(m.t=='join'){
+  if(!S.pl.find(p=>p.id==id)){const g=S.gone&&S.gone[id];if(S.ph!='lobby'&&g&&Date.now()-g.at<600000){S.pl.splice(Math.min(g.idx,S.pl.length),0,g.p);delete S.gone[id];S.note={i:(S.note?S.note.i:0)+1,k:'back',n:g.p.name};return push()}if(S.ph!='lobby'||S.pl.length>=12)return pub(id,{ph:'locked'});S.pl.push({id,name:m.name})}
+  return push();
+ }
+ const p=S.pl.find(x=>x.id==id);if(!p)return;
+ if(m.t=='leave'&&!p.host)return dropP(id,'left');
+ if(m.t=='kick'&&p.host&&m.id!=id)return dropP(m.id,'kick');
+  if(m.t=='chat'){const v=String(m.v||'').replace(/\s+/g,' ').trim().slice(0,120);const wf=clk()&&wv(p);if(v&&!p.mute&&(!clk()||wf)&&Date.now()-(p.lc||0)>500){p.lc=Date.now();(S.ch=S.ch||[]).push({i:S.cn=(S.cn||0)+1,id:p.id,n:p.name,t:v,w:wf?1:0});if(S.ch.length>20)S.ch.shift();push()}return}
+  if(S.g=='ww'&&S.ph=='play'){
+   if(m.t=='wsk'&&S.ws=='d'&&p.alive!==false){S.sk[p.id]=1-(S.sk[p.id]||0);const n=wal().filter(x=>S.sk[x.id]).length;if(n>wal().length/2)return wEnd();return push()}
+   if(m.t=='wvote'&&S.ws=='v'&&p.alive!==false&&(m.id=='-'||(m.id!=p.id&&wal().some(x=>x.id==m.id)))){S.votes[p.id]=m.id;return wal().every(x=>S.votes[x.id])?wTally():push()}
+   if(m.t=='wk'&&S.ws=='n'&&S.nr=='หมาป่า'&&!S.kl&&wv(p)&&wal().some(x=>x.id==m.id&&!isW(x.role))){let a=S.wk[p.id]||[];a=a.includes(m.id)?a.filter(i=>i!=m.id):[...a,m.id];if(a.length>S.cap)a.shift();S.wk[p.id]=a;const k=a.slice().sort().join();if(wwolf().every(x=>(S.wk[x.id]||[]).length==S.cap&&S.wk[x.id].slice().sort().join()==k)){S.kills=a.slice();return wKill()}return push()}
+   if(m.t=='wa'&&S.ws=='n'&&p.alive!==false&&ofR(p,S.nr)&&S.nr!='หมาป่า'&&!S.na[p.id]){const x=wal().find(y=>y.id==m.id);if(x&&(S.nr=='บอดี้การ์ด'?x.id!=S.lp:x.id!=p.id)){S.na[p.id]=1;
+    if(S.nr=='ผู้หยั่งรู้')p.log.push(x.name+(isW(x.role)?' เป็นหมาป่า':' ไม่ใช่หมาป่า'));else if(S.nr=='บอดี้การ์ด')S.pt=x.id;else S.mt=x.id;
+    if(wal().filter(y=>ofR(y,S.nr)).every(y=>S.na[y.id])){S.ni++;return wStep()}return push()}}
+   if(m.t=='wh'&&S.ws=='h'&&p.id==S.hq[0]){const x=wal().find(y=>y.id==m.id);if(x&&x.id!=p.id){S.hq.shift();wDie(x,'shot');return wRes(S.nx)}}
+  }
+  if(S.g=='av'&&S.as&&!S.aw&&m.t=='asn'&&p.role=='มือสังหาร'){const x=S.pl.find(y=>y.id==m.id);if(x&&x.id!=p.id){S.aw=x.role=='เมอร์ลิน'?'e':'g';S.as=0;S.over=true;S.asn=x.name;return push()}}
+  if(S.g=='av'&&S.ph=='play'&&!S.as&&!S.aw&&(p.host||p.id==S.kg)){
+   if(m.t=='tog'&&!S.q&&S.pl.some(x=>x.id==m.id)){S.team=S.team.includes(m.id)?S.team.filter(i=>i!=m.id):[...S.team,m.id];return push()}
+   if(m.t=='q'){if(m.v=='open'&&!S.q&&S.team.length){S.dl=Date.now()+5000;S.q='open';return push()}if(m.v=='show'&&S.q=='open'&&Date.now()>=S.dl){S.q='show';avRes();return push()}return}
+   if(m.t=='nq'&&S.q!='open'){S.pl.forEach(x=>x.qv='');S.team=[];S.q='';S.tl=0;S.kg=S.pl[(S.pl.findIndex(x=>x.id==S.kg)+1)%S.pl.length].id;return push()}
+  }
+ if(p.host){
+   if(m.t=='role'&&S.ph=='lobby'&&WR.includes(m.r)){const a=S.cfg.roles;S.cfg.roles=a.includes(m.r)?a.filter(x=>x!=m.r):[...a,m.r];return push()}
+  if(m.t=='game'&&S.ph=='lobby'&&GN[m.g]){S.g=m.g;push()}
+  if(m.t=='start'&&S.ph=='lobby'&&S.pl.length>=MN[S.g][0]&&S.pl.length<=MN[S.g][1])start();
+  if(m.t=='back'){clearTimeout(S.tm);S.ph='lobby';push()}
+   if(m.t=='again'){if(S.pl.length>=MN[S.g][0]&&S.pl.length<=MN[S.g][1])start();else{clearTimeout(S.tm);S.ph='lobby';push()}}
+  if(m.t=='fin'&&S.ph=='day')fin();
+  if(m.t=='cfg'&&S.ph=='lobby'&&S.cfg[m.k]!=null&&m.k!='cats'){const l=m.k=='sec'?[3,30]:m.k=='cs'?[4,30]:[1,10];S.cfg[m.k]=Math.max(l[0],Math.min(l[1],S.cfg[m.k]+m.d));push()}
+  if(m.t=='cat'&&S.ph=='lobby'&&IMC[m.c]){const a=S.cfg.cats;S.cfg.cats=a.includes(m.c)?(a.length>1?a.filter(x=>x!=m.c):a):[...a,m.c];push()}
+  if(m.t=='skip'&&S.ph=='talk'){clearTimeout(S.tm);imStep()}
+  if(S.ph=='play'){
+   if(m.t=='tog'){const x=S.pl.find(y=>y.id==m.id);if(S.g=='ww')x.alive=!x.alive;else S.team=S.team.includes(m.id)?S.team.filter(i=>i!=m.id):[...S.team,m.id];push()}
+   if(m.t=='day'){S.day=!S.day;push()}
+   if(m.t=='q'){S.q=m.v;push()}
+   if(m.t=='nq'){S.pl.forEach(x=>x.qv='');S.team=[];S.q='';push()}
+   if(m.t=='over'){S.over=true;push()}
+  }
+ }
+ if(m.t=='qv'&&S.ph=='play'&&S.g=='av'&&S.q=='open'&&S.team.includes(p.id)&&!p.qv&&Date.now()>=S.dl-300&&(m.v=='s'||(m.v=='f'&&EV.includes(p.role)))){p.qv=m.v;if(S.team.every(i=>S.pl.find(x=>x.id==i).qv)){S.q='show';avRes()}push()}
+ if(m.t=='peek'&&S.ph=='night'&&p.pk&&!p.pd&&p.time==S.step){const x=S.pl.find(y=>y.id==m.id);if(x&&x.id!=p.id){p.pd=1;p.seen[p.seen.length-1]+=' · ผลที่ดู: '+x.name+' ตื่นเวลา '+x.time;push()}}
+  if(m.t=='drunk'&&S.ph=='night'&&p.thief&&p.time==S.step&&!S.drunk&&m.id!=p.id&&S.pl.find(x=>x.id==m.id)){S.pl.find(x=>x.id==m.id).drunk=true;S.drunk=m.id;push()}
+ if(m.t=='vote'&&S.ph=='day'&&m.id!=p.id){S.votes[p.id]=m.id;S.pl.every(x=>S.votes[x.id])?fin():push()}
+ if(m.t=='ivote'&&S.ph=='ivote'&&m.id!=p.id&&S.pl.find(x=>x.id==m.id)){S.votes[p.id]=m.id;S.pl.every(x=>S.votes[x.id])?imFin():push()}
+  if(S.g=='pm'){
+   if(m.t=='pa'&&S.ph=='pq'&&p.id==S.pm.ans&&(m.v=='y'||m.v=='n')){S.pm.log.push(m.v);push()}
+   if(m.t=='pd'&&S.ph=='pq'&&p.id==S.pm.ans){clearTimeout(S.tm);S.ph='pv';S.votes={};S.dl=Date.now()+60000;S.tm=setTimeout(pmFin,60000);push()}
+   if(m.t=='pvote'&&S.ph=='pv'&&p.id!=S.pm.ans&&m.id!=p.id&&m.id!=S.pm.ans&&S.pl.find(x=>x.id==m.id)){S.votes[p.id]=m.id;S.pl.filter(x=>x.id!=S.pm.ans).every(x=>S.votes[x.id])?pmFin():push()}
+  }
+ if(m.t=='guess'&&S.ph=='guess'&&S.im.imp==p.id){const v=String(m.v||'').slice(0,60),ok=S.im.w.some(w=>w&&nz(w)==nz(v));S.im.guess=v;S.res={win:ok?'imp':'good',why:ok?'guessOk':'guessBad'};S.ph='end';push()}
+}
+function start(){
+ clearTimeout(S.tm);
+ const n=S.pl.length,ids=sh(S.pl.map(p=>p.id)),nameOf=i=>S.pl.find(p=>p.id==i).name,role={},info={};
+ if(S.g=='ww'){
+  const w=n<7?1:n<10?2:3,rl=Array(w).fill('หมาป่า');WR.filter(r=>S.cfg.roles.includes(r)).forEach(r=>{if(rl.length<n)rl.push(r)});
+  while(rl.length<n)rl.push('ชาวบ้าน');ids.forEach((id,i)=>role[id]=rl[i]);
+  const wv=ids.filter(i=>isW(role[i]));
+  wv.forEach(i=>info[i]='หมาป่าด้วยกัน: '+(wv.filter(x=>x!=i).map(nameOf).join(', ')||'ไม่มี'));
+ }else if(S.g=='av'){
+  const k=[2,2,3,3,3,4][n-5],ev=EV.slice(0,2);while(ev.length<k)ev.push('สมุนร้าย');
+  const gd=['เมอร์ลิน','เพอร์ซิวาล'];while(gd.length<n-k)gd.push('ผู้ภักดี');
+  const rl=[...ev,...gd];ids.forEach((id,i)=>role[id]=rl[i]);
+  const evl=ids.filter(i=>EV.includes(role[i]));
+  ids.forEach(i=>{const r=role[i];
+   if(r=='เมอร์ลิน')info[i]='ฝ่ายร้ายคือ: '+evl.map(nameOf).join(', ');
+   else if(EV.includes(r))info[i]='พวกร้าย: '+evl.filter(x=>x!=i).map(nameOf).join(', ');
+   else if(r=='เพอร์ซิวาล')info[i]='เมอร์ลิน/มอร์กานา คือ 2 คนนี้: '+sh(ids.filter(x=>role[x]=='เมอร์ลิน'||role[x]=='มอร์กานา')).map(nameOf).join(', ');});
+ }
+ S.pl.forEach(p=>Object.assign(p,{role:role[p.id]||'',info:info[p.id]||'',alive:true,qv:'',seen:[],time:0,thief:false,drunk:false,pk:0,pd:0,log:[],tg:0,mute:false}));
+ Object.assign(S,{gone:{},ch:[],team:[],q:'',over:false,votes:{},drunk:null,res:null,day:false,step:0});show=false;
+ if(S.g=='im'){imStart(ids);return}
+  if(S.g=='pm'){pmStart(ids);return}
+ if(S.g=='cm'){
+  S.pl.forEach(p=>p.time=1+Math.random()*6|0);S.pl[Math.random()*n|0].thief=true;
+  S.pl.forEach(p=>p.role=p.thief?'หนูกินชีส':'หนู');
+  S.ph='night';S.dl=Date.now()+6000;push();S.tm=setTimeout(step,6000);
+ }else{S.ph='play';S.kg=S.g=='av'?ids[0]:null;S.rd=1;S.an=null;S.win=null;S.dl=0;S.hq=[];S.tw=0;S.dbl=0;S.saved=[];S.kills=[];S.sc=[];S.tl=0;S.as=0;S.aw=null;S.asn='';if(S.g=='ww')wDay();else push()}
+}
+function step(){
+ S.step++;
+ if(S.step>6){
+  if(!S.drunk){const o=S.pl.filter(p=>!p.thief),d=o[Math.random()*o.length|0];d.drunk=true;S.drunk=d.id}
+  S.ph='day';S.dl=Date.now()+60000;S.tm=setTimeout(fin,60000);return push();
+ }
+ const t=S.step,th=S.pl.find(p=>p.thief),aw=S.pl.filter(p=>p.time==t);
+ const tab=[1,2,3,4,5,6].map(k=>k+': '+(S.pl.filter(p=>p.time==k).map(p=>p.name).join(', ')||'-')).join(' | ');
+ aw.forEach(p=>{
+  const o=aw.filter(x=>x!=p).map(x=>x.name);
+  let s=`เวลา ${t}: ตื่น${o.length?'พร้อม '+o.join(', '):'คนเดียว'} · `+(p.thief?'คุณกินชีสไปแล้ว':th.time<t?'ชีสหายไปแล้ว!':'ชีสยังอยู่');
+  if(!o.length){s+=' · เลือกดูเวลาตื่นของผู้เล่นได้ 1 คน';p.pk=1}
+  p.seen.push(s);
+ });
+ const T=(S.cfg.cs||12)*1000;S.dl=Date.now()+T;push();S.tm=setTimeout(step,T);
+}
+function fin(){
+ clearTimeout(S.tm);
+ const c={};Object.values(S.votes).forEach(i=>c[i]=(c[i]||0)+1);
+ const th=S.pl.find(p=>p.thief),mx=Math.max(0,...S.pl.map(p=>c[p.id]||0)),top=S.pl.filter(p=>(c[p.id]||0)==mx);
+ S.res={th:th.name,dn:(S.pl.find(p=>p.drunk)||{}).name||'-',mice:mx>0&&top.length==1&&top[0].thief,
+  tl:S.pl.map(p=>({n:p.name,c:c[p.id]||0,t:p.time})).sort((a,b)=>b.c-a.c)};
+ S.ph='end';push();
+}
+const wv=x=>S.g=='ww'&&x.role=='หมาป่า'&&x.alive!==false;
+const clk=()=>(S.g=='ww'&&S.ph=='play'&&!S.day)||(S.g=='cm'&&S.ph=='night');
+const isW=r=>r=='หมาป่า'||r=='ลูกหมาป่า',wal=()=>S.pl.filter(p=>p.alive!==false),wwolf=()=>wal().filter(p=>isW(p.role)),ofR=(p,r)=>r=='หมาป่า'?isW(p.role):p.role==r;
+function wchk(){const a=wal().length,w=wwolf().length,t=S.tw?'t':w==0?'v':w>=a-w?'w':'';if(t){clearTimeout(S.tm);S.over=true;S.ws='e';S.win=t;S.day=true;return true}return false}
+function wDie(x,t){x.alive=false;S.an.push({t,n:x.name});if(x.role=='ลูกหมาป่า')S.dbl=1;if(x.role=='นายพราน')S.hq.push(x.id);if(x.role=='ช่างฟอกหนัง')S.tw=1}
+function wRes(next){clearTimeout(S.tm);if(wchk())return push();if(S.hq.length){S.ws='h';S.nx=next;S.dl=Date.now()+20000;S.tm=setTimeout(()=>{S.hq.shift();wRes(next)},20000);return push()}next=='day'?wDay():wNight()}
+function wDay(){clearTimeout(S.tm);S.ws='d';S.day=true;S.sk={};S.votes={};S.dl=Date.now()+60000;S.tm=setTimeout(wEnd,60000);push()}
+function wEnd(){clearTimeout(S.tm);if(S.rd<2)return wNight();S.ws='v';S.an=[];S.sk={};S.votes={};S.dl=Date.now()+30000;S.tm=setTimeout(wTally,30000);push()}
+function wTally(){clearTimeout(S.tm);S.an=[];const c={},sk=Object.values(S.votes).filter(v=>v=='-').length;Object.values(S.votes).forEach(v=>{if(v!='-')c[v]=(c[v]||0)+1});const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]==mx);
+ if(top.length==1&&mx>sk)wDie(S.pl.find(p=>p.id==top[0]),'out');else S.an.push({t:'none'});wRes('night')}
+const NR=['ผู้หยั่งรู้','บอดี้การ์ด','ผู้ปิดปาก','หมาป่า'];
+function wNight(){clearTimeout(S.tm);S.ws='n';S.day=false;S.wk={};S.kills=[];S.kl=0;S.pt=null;S.mt=null;S.ni=0;S.pl.forEach(p=>p.mute=false);S.cap=Math.max(1,Math.min(S.dbl?2:1,wal().filter(x=>!isW(x.role)).length));S.dbl=0;wStep()}
+function wStep(){clearTimeout(S.tm);while(S.ni<4&&!wal().some(p=>ofR(p,NR[S.ni])))S.ni++;if(S.ni>3)return wDawn();S.nr=NR[S.ni];S.na={};const d=S.ni==3?40000:20000;S.dl=Date.now()+d;S.tm=setTimeout(wAfter,d);push()}
+function wAfter(){clearTimeout(S.tm);if(S.nr!='หมาป่า'){S.ni++;return wStep()}const c={};Object.values(S.wk).flat().forEach(i=>c[i]=(c[i]||0)+1);S.kills=Object.keys(c).sort((a,b)=>c[b]-c[a]||Math.random()-.5).slice(0,S.cap);if(!S.kills.length)return wDawn();wKill()}
+function wKill(){S.kl=1;clearTimeout(S.tm);S.dl=Date.now()+5000;S.tm=setTimeout(wDawn,5000);push()}
+function wDawn(){clearTimeout(S.tm);S.an=[];const v=new Set((S.kills||[]).filter(i=>i!=S.pt));
+ S.pl.forEach(p=>{if(p.alive!==false&&p.role=='คนถึก'&&p.tg&&p.tg<S.rd&&p.id!=S.pt)v.add(p.id)});
+ [...v].forEach(id=>{const x=S.pl.find(p=>p.id==id);if(!x||x.alive===false)return;if(x.role=='คนถึก'&&!x.tg){x.tg=S.rd;return}wDie(x,'dead')});
+ if(!S.an.length)S.an.push({t:'none2'});
+ if(S.mt){const x=S.pl.find(p=>p.id==S.mt);if(x&&x.alive!==false){x.mute=true;S.an.push({t:'mute',n:x.name})}}
+ S.lp=S.pt;S.rd++;wRes('day')}
+function avRes(){if(S.tl)return;S.tl=1;const f=S.pl.filter(x=>S.team.includes(x.id)&&x.qv=='f').length;S.sc.push(f>=(S.pl.length>=7&&S.sc.length==3?2:1)?'f':'s');const g=S.sc.filter(x=>x=='s').length,b=S.sc.length-g;if(b>=3){S.over=true;S.aw='e'}else if(g>=3)S.as=1}
+function view(pid){
+ const m=S.pl.find(p=>p.id==pid),n=S.ph=='night',sn=m.seen||[],ov=S.over||S.ph=='end',dn=S.pl.find(p=>p.drunk),t=S.pl.filter(p=>S.team.includes(p.id));
+ return{pm:pmv(m),sc:S.sc||[],as:!!S.as,aw:S.aw||'',asn:S.asn||'',ws:S.ws,rd:S.rd,an:S.an,win:S.win,kg:S.kg,sk:Object.keys(S.sk||{}).filter(k=>S.sk[k]).length,ms:!!(S.sk&&S.sk[m.id]),mv:(S.votes&&S.votes[m.id])||'',wp:(S.wk&&S.wk[m.id])||[],wl:m.role=='หมาป่า'?S.pl.filter(x=>x.role=='หมาป่า').map(x=>x.id):[],vk:(S.ws=='n'&&S.nr=='แม่มด'&&m.role=='แม่มด')?(S.kills||[]).map(id=>({id,n:(S.pl.find(p=>p.id==id)||{}).name})):[],ps:!!m.ps,kp:!!m.kp,hh:S.ws=='h'&&S.hq[0]==m.id,kl:!!S.kl,ntr:(S.ws=='n'&&m.alive!==false&&ofR(m,S.nr))?S.nr:'',nd:!!(S.na&&S.na[m.id]),sl:m.log||[],lp:m.role=='บอดี้การ์ด'?(S.lp||''):'',wpk:(S.ws=='n'&&wv(m))?S.pl.filter(x=>x.role=='หมาป่า'&&S.wk[x.id]).map(x=>x.name+' → '+S.wk[x.id].map(i=>(S.pl.find(y=>y.id==i)||{}).name).join(', ')):[],pk:n&&!!m.pk&&!m.pd&&m.time==S.step,ch:(S.ch||[]).filter(x=>!x.w||m.role=='หมาป่า'),cl:(clk()&&!wv(m))||!!m.mute,mu:!!m.mute,cw:clk()&&wv(m),tn:(()=>{if(S.g!='ww'||S.ph!='play'||S.over)return false;const a=S.pl.filter(x=>x.alive!==false),w=a.filter(x=>x.role=='หมาป่า').length;return w>0&&a.length<S.pl.length&&a.length<=w*2+2})(),g:S.g,ph:S.ph,code,host:!!m.host,step:S.step,rem:(S.dl||0)-Date.now(),day:S.day,q:S.q,nt:S.note||null,
+  pl:S.pl.map(p=>({id:p.id,name:p.name,h:!!p.host,al:p.alive!==false,mt:!!p.mute,tm:S.team.includes(p.id),v:!!S.votes[p.id],r:ov?p.role:''})),
+  me:{id:m.id,time:m.time,thief:m.thief,drunk:m.drunk&&!n,role:m.role,info:m.info,qv:m.qv},
+  qd:t.filter(p=>p.qv).length,qs:t.filter(p=>p.qv=='s').length,qf:t.filter(p=>p.qv=='f').length,
+  seen:n?(m.time==S.step?sn.slice(-1):[]):sn,
+  pick:n&&m.thief&&m.time==S.step&&!S.drunk,dn:m.thief&&dn?dn.name:null,res:S.res,cfg:S.cfg,
+  im:S.g=='im'&&S.im&&S.ph!='lobby'?{cat:S.im.cat,n:S.im.n,t:S.im.t,ord:S.im.ord,imp:m.id==S.im.imp,job:m.job||'',w:(m.id==S.im.imp&&S.ph!='end')?null:S.im.w,w2:S.ph=='end'?S.im.w:null,guess:S.ph=='end'?S.im.guess:'',impn:S.ph=='end'?(S.pl.find(x=>x.id==S.im.imp)||{}).name:'',win:S.res&&S.res.win,why:S.res&&S.res.why,sec:S.cfg.sec,rounds:S.cfg.rounds}:null};
+}
+function push(){svS();
+ S.pl.forEach(p=>{if(p.id==me){V=view(me);V.at=Date.now()}else pub(p.id,view(p.id))});draw();
+}
+/* ---------- UI ---------- */
+const AV=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class=av style="background:hsl(${h} 45% 40%)">${e([...n][0]||'?')}</span>`};
+let lastStep=-1,wl=0;
+document.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&!V&&!busy&&ev.target.tagName=='INPUT')go(page=='join')});
+const gcard=(g,x='',cl='')=>`<div class="gc ${cl}" style="--b:${GC[g][0]};--a:${GC[g][1]}" ${x}><div class=gi>${I(GI[g],26)}</div><div><b>${GN[g]}</b><div class=mu>${GD[g]} · ${MN[g][0]}–${MN[g][1]} คน</div></div></div>`;
+const hd=(title,ic,left,right='')=>`<div class=hdr>${left}<div class=t>${ic?I(ic,22):''}${title}</div>${right}</div>`;
+function homeP(){
+ return `<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center">${langB()}${audB()}</div><div class=hero><div class=logo>${I('dice',38)}</div><h1>MolaynaGameParty</h1><div class=mu>เล่นกับเพื่อนบนมือถือคนละเครื่อง ไม่ต้องล็อกอิน</div></div>
+ <div class=c><div class=inp>${I('user',20)}<input placeholder="ชื่อของคุณ" value="${e(NM)}" maxlength=14 oninput="NM=this.value"></div>
+ <button class="btn p big" onclick="go(true)">${I('plus',20)}สร้างห้อง</button>
+ <button class="btn big" onclick="err='';page='join';draw()">${I('door',20)}เข้าร่วมห้อง</button><div class=err>${e(err)}</div></div>
+ ${gCard()}${instCard()}<h3>เกมในแอป</h3>${Object.keys(GN).map(g=>gcard(g,`onclick="rg='${g}';page='rules';draw()"`)).join('')}
+ <button class="btn big" onclick="page='help';draw()">${I('help',20)}กฎและวิธีใช้</button><div class=mu style="text-align:center;margin-top:10px">แตะที่เกมเพื่อดูวิธีเล่น</div>`;
+}
+function joinP(){
+ return hd('เข้าร่วมห้อง','door',`<button class=ib onclick="err='';page='home';draw()">${I('back')}</button>`)+
+ `<div class=c><div class=inp>${I('user',20)}<input placeholder="ชื่อของคุณ" value="${e(NM)}" maxlength=14 oninput="NM=this.value"></div>
+ <div class=inp>${I('door',20)}<input placeholder="รหัสห้อง 4 ตัว" value="${e(JC)}" maxlength=4 class=cd oninput="JC=this.value.toUpperCase()"></div>
+ <button class="btn p big" onclick="go(false)">${I('play',18)}เข้าห้อง</button><div class=err>${e(err)}</div></div>`;
+}
+function rulesP(){
+ return hd(GN[rg],GI[rg],`<button class=ib onclick="page='home';draw()">${I('back')}</button>`)+gcard(rg)+`<div class=c><b>วิธีเล่น</b><ol>${RULES[rg].map(r=>'<li>'+e(r)+'</li>').join('')}</ol></div>`;
+}
+function draw0(){
+ if(V||err)clearTimeout(ct);
+ const L=!V||V.ph=='lobby'||V.ph=='locked'||V.ph=='gone';document.documentElement.dataset.g=(!V&&page=='rules'&&!busy)?rg:L?'sys':V.g;
+ let h=(!net&&(V||S)?`<div class=warn>${I('alert',16)} การเชื่อมต่อขาดหาย กำลังต่อใหม่…</div>`:'')+(!hostOn&&V&&!isHost?`<div class=warn>${I('alert',16)} โฮสต์หลุดการเชื่อมต่อ รอโฮสต์กลับมา…</div>`:'');
+ if(busy&&!V){app.innerHTML=h+`<div class=c style="text-align:center;padding:30px 14px">${I('clock',34)}<div style="margin:10px 0">${e(busy)}</div><div class=mu>อาจใช้เวลาสักครู่</div><button class=btn onclick="cancel()">${I('x',18)}ยกเลิก</button></div>`;return}
+ if(!V){app.innerHTML=h+(page=='rules'?rulesP():page=='help'?helpP():page=='join'?joinP():homeP());return}
+ if(V.pl){if(lastNt==null)lastNt=V.nt?V.nt.i:0;else if(V.nt&&V.nt.i!=lastNt){lastNt=V.nt.i;const o=V.nt;ntf(o.k=='abort'?o.n+' ออกจากเกม จึงจบเกมและกลับล็อบบี้':o.k=='kick'?o.n+' ถูกเตะออกจากห้อง':o.k=='host'?o.n+' เป็นโฮสต์คนใหม่':o.k=='lost'?o.n+' เน็ตหลุด กำลังรอเชื่อมต่อใหม่…':o.k=='back'?o.n+' กลับมาเชื่อมต่อแล้ว':o.k=='drop'?o.n+' หลุดการเชื่อมต่อ ถูกนำออกจากเกม':o.n+' ออกจากเกมแล้ว',o.k=='kick'?'r':(o.k=='back'||o.k=='host')?'g':'w',6000)}}
+ if(V.ph=='gone'){const w=V.why,tt=w=='closed'?'โฮสต์ยุบห้องแล้ว':w=='kick'?'คุณถูกเตะออกจากห้อง':'คุณหลุดการเชื่อมต่อ',sb=w=='closed'?'':w=='kick'?'ไม่ใช่การแบน เข้าร่วมใหม่ได้ด้วยรหัสห้องเดิมเมื่อห้องกลับมาที่ล็อบบี้':'จึงถูกนำออกจากเกม ถ้าเกมยังเล่นอยู่ กดเข้าห้องอีกครั้งเพื่อกลับเข้าเกมเดิมได้ภายใน 10 นาที';app.innerHTML=h+`<div class=c><div class=big>${I('alert',28)}${tt}</div>${sb?`<div class=mu style="text-align:center">${sb}</div>`:''}</div>${w=='closed'?'':`<button class="btn p big" onclick="rejoin2()">${I('door',18)}เข้าห้องอีกครั้ง</button>`}<button class=btn onclick="cancel()">${I('home',18)}กลับหน้าหลัก</button>`;return}
+ if(V.ph=='locked'){app.innerHTML=h+`<div class=c>${I('alert',20)} เกมเริ่มไปแล้วหรือห้องเต็ม เข้าร่วมไม่ได้</div><button class=btn onclick="cancel()">${I('home',18)}กลับหน้าหลัก</button>`;return}
+ if(rm){app.innerHTML=h+hd('กฎและวิธีใช้','help',`<button class=ib onclick="rm=false;draw()">${I('back')}</button>`,langB())+setCard()+appRules()+gameRules(V.g)+`<button class="btn big" onclick="rm=false;draw()">${I('x',18)}ปิดกฎ</button>`;return}
+ const m=V.me,g=V.g,H=V.host,n=V.pl.length,rem=Math.max(0,Math.ceil((V.rem-(Date.now()-V.at))/1000)),mn=MN[g],ok=n>=mn[0]&&n<=mn[1];
+ const ros=()=>`<div class=c>${V.pl.map(p=>`<div class=r ${(g=='av'?H||V.kg==m.id:H)&&V.ph=='play'?`onclick='send({t:"tog",id:"${p.id}"})' style="cursor:pointer"`:''}><span>${AV(p.name)}${!p.al?I('skull',16)+' ':''}${p.mt?'🤐 ':''}${g=='av'&&p.tm?I('check',16)+' ':''}${g=='av'&&p.id==V.kg?I('crown',16)+' ':''}${(V.ph=='day'||V.ph=='ivote'||V.ws=='v')&&p.v?I('check',16)+' ':''}${e(p.name)}${p.id==m.id?' <span class=mu>(ฉัน)</span>':''}</span><span class=mu>${e(p.r)}${H&&!p.h&&p.id!=m.id?`<button class=kk title="เตะ" onclick="event.stopPropagation();kick('${p.id}')">✕</button>`:''}</span></div>`).join('')}</div>`;
+ if(!wl){wl=1;try{navigator.wakeLock.request('screen').catch(()=>{})}catch(_){}}
+ if(V.ph=='night'&&m.time==V.step&&lastStep!=V.step){lastStep=V.step;try{navigator.vibrate(300)}catch(_){}}
+ if(V.ph=='talk'&&V.im&&V.im.t>=0&&V.im.ord[V.im.t%V.pl.length]==m.id&&lastStep!='t'+V.im.t){lastStep='t'+V.im.t;try{navigator.vibrate(300)}catch(_){}}
+ h+=hd(GN[g],GI[g],`<button class=ib onclick="leave()">${I('exit',20)}</button>`,`<button class=ib onclick="rm=true;draw()">${I('help',20)}</button>${audB()}<button class=chip onclick="cp(0)">${V.code}${I('copy',14)}</button>`);
+ if(V.ph=='lobby'){
+  h+=`<div class=c><div class=mu style="text-align:center">รหัสห้อง</div><div class=code>${V.code}</div><div class=row><button class=btn onclick="cp(0)">${I('copy',18)}คัดลอกรหัส</button><button class=btn onclick="cp(1)">${I('share',18)}คัดลอกลิงก์เชิญ</button></div></div>
+  <div class=c><div class=mu>${I('users',16)} ผู้เล่น ${n} คน</div>${V.pl.map(p=>`<span class=chip>${AV(p.name)}${p.h?I('crown',14):''}${e(p.name)}${H&&!p.h&&p.id!=m.id?`<button class=kk title="เตะ" onclick="event.stopPropagation();kick('${p.id}')">✕</button>`:''}</span>`).join('')}</div>`;
+  if(H)h+=Object.keys(GN).map(k=>gcard(k,`onclick='send({t:"game",g:"${k}"})'`,g==k?'sel':'')).join('')+(g=='im'||g=='pm'?cfgCard():g=='ww'?roleCard():g=='cm'?cmCard():'')+`<div class=bar>${bt(ok?'เริ่มเกม':n<mn[0]?`รออีก ${mn[0]-n} คน`:`เกิน ${mn[1]} คน`,'play',{t:'start'},'p big',!ok)}</div>`;
+  else h+=gcard(g,'','sel')+(g=='im'||g=='pm'?cfgCard():g=='ww'?roleCard():g=='cm'?cmCard():'')+`<div class=c style="text-align:center">${I('clock',18)} รอโฮสต์เลือกเกมและกดเริ่ม…</div>`;
+ }else if(g=='im'){
+  const im=V.im,cn=IMC[im.cat],wd=w=>LANG=='lo'&&w[1]?w[1]:w[0];
+  h+=`<div class=c><div class=big>${I(im.imp?'mask':'user',30)}${im.imp?'คุณคือผู้แฝงตัว!':'ผู้เล่นปกติ'}</div>`+(im.imp?`<div style="text-align:center">คุณไม่รู้คำตอบ พยายามกลมกลืนไปกับคนอื่น<br>หมวด: <b>${cn}</b> · จำนวนคำ: <b>${im.n}</b></div>`:`<div style="text-align:center">หมวด: ${cn}</div><div class=wd>${e(wd(im.w))}</div>${im.job?`<div style="text-align:center">งานของคุณที่นี่: <b>${e(im.job)}</b></div>`:''}`)+`</div>`;
+  if(V.ph=='talk'){
+   const cur=im.t<0?null:V.pl.find(p=>p.id==im.ord[im.t%n]),mine=cur&&cur.id==m.id,nx=im.t+1<n*im.rounds?V.pl.find(p=>p.id==im.ord[(im.t+1)%n]):null;
+   h+=im.t<0?`<div class=c><div class=big>${I('clock',26)}อ่านคำของคุณ แล้วเตรียมใบ้ · ${rem}</div></div>`:`<div class=c><div class=mu style="text-align:center">รอบ ${Math.floor(im.t/n)+1}/${im.rounds}</div><div class=big>${I(mine?'play':'user',26)}${mine?'ถึงตาคุณ! ใบ้เลย':'ตาของ '+e(cur.name)}</div><div class=bar2><b style="width:${Math.min(100,(1-rem/im.sec)*100)}%"></b></div><div class=mu style="text-align:center">${rem} วินาที${nx?' · ถัดไป: '+e(nx.name):''}</div></div>`;
+   if(H)h+=bt('ข้ามตา','flag',{t:'skip'});
+   h+=ros();
+  }
+  if(V.ph=='ivote')h+=`<div class=c><div class=big>${I('mask',26)}โหวตหาผู้แฝงตัว</div>${tmr(rem,60)}<div class=grid>${V.pl.filter(p=>p.id!=m.id).map(p=>vb(p,'ivote')).join('')}</div>${vl()}</div>`+ros();
+  if(V.ph=='guess')h+=im.imp?`<div class=c><div class=big>${I('mask',26)}พิมพ์คำตอบที่คิดว่าใช่</div><div style="text-align:center">หมวด: <b>${cn}</b> · จำนวนคำ: <b>${im.n}</b></div><div class=inp><input id=gs maxlength=60 onkeydown="if(event.key=='Enter')gsend()"></div><button class="btn p big" onclick="gsend()">${I('check',18)}ส่งคำตอบ</button></div>`:`<div class=c><div class=big>${I('mask',26)}ผู้แฝงตัวกำลังเดาคำตอบ…</div></div>`;
+  if(V.ph=='end'){
+   h+=`<div class=c><div class=big>${I('crown',28)}${im.why=='caught'?'จับผู้แฝงตัวได้! ฝ่ายผู้เล่นชนะ':im.why=='guessOk'?'ผู้แฝงตัวเดาถูก! ผู้แฝงตัวชนะ':'ผู้แฝงตัวเดาผิด! ฝ่ายผู้เล่นชนะ'}</div><div>${I('mask',16)} ผู้แฝงตัว: <b>${e(im.impn)}</b><br>${I('help',16)} คำตอบ: <b>${e(wd(im.w2))}</b>${im.guess?`<br>คำที่เดา: <b>${e(im.guess)}</b>`:''}</div></div>`+ros();
+   if(H)h+=bt('กลับล็อบบี้','home',{t:'back'},'big');
+  }
+ }else if(g=='pm'){h+=pmUI(m,rem,ros)
+  }else if(g=='cm'){
+  h+=`<div class=c><div class=big>${I(m.thief?'cheese':'mouse',30)}${m.thief?'คุณคือหนูกินชีส':'คุณคือหนู'}</div><div style="text-align:center">เวลาตื่นของคุณ: <b>${m.time}</b>${m.drunk?`<br>${I('wine',16)} คุณคือหนูเมา! ช่วยหนูกินชีสชนะ`:''}${V.dn?`<br>${I('wine',16)} หนูเมาของคุณคือ ${e(V.dn)}`:''}</div></div>`;
+  if(V.ph=='night'){
+   if(V.step==0)h+=`<div class=c><div class=big>${I('moon',26)}เตรียมหลับ… ${rem}</div></div>`;
+   else{
+    h+=`<div class=c><div class=big>${I('moon',26)}เวลา ${V.step}/6</div><div class=dots>${[1,2,3,4,5,6].map(k=>`<i class="${k<V.step?'d':k==V.step?'n':''}">${k}</i>`).join('')}</div><div class=bar2><b style="width:${Math.min(100,(1-rem/(V.cfg.cs||12))*100)}%"></b></div><div class=mu style="text-align:center">เหลืออีก ${rem} วินาที</div></div>`;
+    if(m.time==V.step){
+     h+=`<div class=c><b>${I('eye',18)} คุณตื่นแล้ว!</b><br>${V.seen.map(e).join('')}</div>`;
+     if(V.pk)h+=`<div class=c><b>${I('eye',18)} ตื่นคนเดียว เลือกดูเวลาตื่นของผู้เล่น 1 คน</b><div class=grid>${V.pl.filter(p=>p.id!=m.id).map(p=>bt(e(p.name),'',{t:'peek',id:p.id})).join('')}</div></div>`;
+      if(V.pick)h+=`<div class=c><b>${I('wine',18)} เลือกหนูเมาที่จะช่วยคุณ</b><br><div class=grid>${V.pl.filter(p=>p.id!=m.id).map(p=>bt(e(p.name),'',{t:'drunk',id:p.id})).join('')}</div></div>`;
+     else if(m.thief&&V.dn)h+=`<div class=c>เลือกหนูเมาแล้ว: ${e(V.dn)}</div>`;
+    }else h+=`<div class=c><div class=big>${I('moon',24)}หลับอยู่…</div></div>`;
+   }
+  }
+  if(V.ph=='day'){
+   h+=`<div class=c><b>สิ่งที่คุณเห็นตอนกลางคืน</b><br>${V.seen.length?V.seen.map(s=>'• '+e(s)).join('<br>'):'หลับตลอดคืน ไม่เห็นอะไรเลย'}</div>`;
+   h+=`<div class=c><div class=big>${I('sun',26)}คุยกัน แล้วโหวตคนกินชีส</div>${tmr(rem,60)}<div class=grid>${V.pl.filter(p=>p.id!=m.id).map(p=>vb(p,'vote')).join('')}</div>${vl()}${H?'<br>'+bt('เปิดผลเลย','flag',{t:'fin'},'p big'):''}</div>`+ros();
+  }
+  if(V.ph=='end'){const r=V.res;
+   h+=`<div class=c><div class=big>${I('crown',28)}${r.mice?'ฝ่ายหนูชนะ!':'หนูกินชีสและหนูเมาชนะ!'}</div><div>${I('cheese',16)} หนูกินชีส: <b>${e(r.th)}</b><br>${I('wine',16)} หนูเมา: <b>${e(r.dn)}</b></div><hr style="border:0;border-top:1px solid var(--bd)">${r.tl.map(x=>`<div class=r><span>${e(x.n)}</span><span class=mu>โหวต ${x.c} · ตื่นเวลา ${x.t}</span></div>`).join('')}</div>`;
+  }
+  if(H&&V.ph!='night')h+=bt('กลับล็อบบี้','home',{t:'back'},'big');
+ }else{
+  h+=`<div class=c><button class="btn big" onclick="show=!show;draw()">${I(show?'eyeoff':'eye',20)}${show?'ซ่อนบทบาท':'แตะเพื่อดูบทบาทของฉัน'}</button>${show?`${g=='ww'&&RI[m.role]?`<img class=rimg src="${RI[m.role]}">`:''}<div class=big>${e(m.role)}</div>${g=='ww'&&RD[m.role]?`<div class=mu style="text-align:center">${RD[m.role]}</div>`:''}<div style="text-align:center">${e(m.info)}</div>`:''}</div>`;
+  if(g=='ww')h+=wwUI(m,rem);
+  else{
+   const inT=V.pl.some(p=>p.tm&&p.id==m.id);
+    h+=`<div class=c><div class=big>${I('crown',24)}กษัตริย์รอบนี้: ${e((V.pl.find(p=>p.id==V.kg)||{}).name||'-')}${V.kg==m.id?' (คุณ)':''}</div></div>`;
+    h+=avUI(m);
+   if(V.q=='open'&&rem>0)h+=`<div class=c><div class=big>${I('flag',26)}ทีมภารกิจกำลังเดินทาง…</div><div class=wd>${rem}</div><div class=bar2><b style="width:${Math.min(100,(1-rem/5)*100)}%"></b></div></div>`;else if(V.q=='open')h+=inT&&!m.qv?`<div class=c><b>คุณอยู่ในทีมภารกิจ</b><br>${bt('สำเร็จ','check',{t:'qv',v:'s'},'p')}${/มือสังหาร|มอร์กานา|สมุนร้าย/.test(m.role)?bt('ล้มเหลว','x',{t:'qv',v:'f'}):''}</div>`:`<div class=c>โหวตภารกิจแล้ว ${V.qd}/${V.pl.filter(p=>p.tm).length}</div>`;
+   if(V.q=='show')h+=`<div class=c><div class=big>${I('check',24)} ${V.qs} &nbsp; ${I('x',24)} ${V.qf}</div></div>`;
+  }
+  h+=ros();
+   if(g=='av'&&V.kg==m.id&&!H)h+=`<div class=c><b>${I('crown',18)} คุณคือกษัตริย์รอบนี้</b><div class=mu>แตะชื่อเพื่อเลือกคนออกภารกิจ</div>${avB()}</div>`;
+  if(H){
+   h+=`<div class=c><b>แผงโฮสต์</b><div class=mu>${g=='av'?'แตะชื่อเพื่อเลือกคนออกภารกิจ':'แตะชื่อเพื่อสลับตาย/รอด'}</div>`;
+   if(g=='av')h+=avB();
+   h+=`<br>${bt('เปิดเผยบทบาททั้งหมด','eye',{t:'over'})}${bt('กลับล็อบบี้','home',{t:'back'})}</div>`;
+  }
+ }
+ if(V.host){
+  const ended=V.ph=='end'||V.ws=='e'||!!V.aw;
+  if(ended)h+=`<div class=c>${bt('เริ่มเกมใหม่ (สุ่มบทบาทใหม่)','plus',{t:'again'},'p big')}</div>`;
+  h+=V.ph=='lobby'?`<div class=c><div class=row><button class=btn onclick="pickHost()">${I('crown',18)}ส่งต่อหัวห้อง</button><button class="btn danger" onclick="disband()">${I('x',18)}ยุบห้อง</button></div></div>`:`<div class=c><div class=row><button class=btn onclick="cancelGame()">${I('back',18)}ยกเลิกเกม</button><button class=btn onclick="pickHost()">${I('crown',18)}ส่งต่อหัวห้อง</button><button class="btn danger" onclick="disband()">${I('x',18)}ยุบห้อง</button></div></div>`;
+ }
+ app.innerHTML=h;
+}
+function pmUI(m,rem,ros){const P=V.pm,wd=w=>LANG=='lo'&&w[1]?w[1]:w[0],r=P.r,cn=IMC[P.cat];let h='';
+ if(V.ph=='pq'){
+  h+=`<div class=c><div class=big>${I(r=='a'?'eye':r=='m'?'mask':'user',30)}${r=='a'?'คุณคือคนตอบ':r=='m'?'คุณคือผู้บงการ (ลับ!)':'คุณคือนักเดา'}</div><div style="text-align:center">หมวด: <b>${cn}</b>${r=='g'?`<br>คนตอบคือ <b>${e(P.an)}</b> · ถามคำถามที่ตอบ ใช่/ไม่ใช่ ได้ เพื่อเดาคำลับ`:''}</div>${P.w?`<div class=wd>${e(wd(P.w))}</div>`:''}${r=='m'?`<div class=mu style="text-align:center">ชี้ทางให้ทีมเดาถูกแบบแนบเนียน อย่าให้ใครจับได้ว่าคุณรู้คำลับ<br>คนตอบคือ ${e(P.an)}</div>`:''}${r=='a'?`<div class=mu style="text-align:center">ตอบได้แค่ ใช่ หรือ ไม่ใช่ · คุณไม่รู้ว่าใครคือผู้บงการ</div>`:''}</div>`;
+  h+=`<div class=c><div class=mu style="text-align:center">คำตอบที่ผ่านมา (${P.qn})</div><div class=row style="justify-content:center">${P.log.length?P.log.map(x=>`<span class=chip style="margin:2px">${I(x=='y'?'check':'x',14)}${x=='y'?'ใช่':'ไม่ใช่'}</span>`).join(''):'<span class=mu>ยังไม่มีคำตอบ</span>'}</div></div>`;
+  if(r=='a')h+=`<div class=c><div class=row>${bt('ใช่','check',{t:'pa',v:'y'},'p big')}${bt('ไม่ใช่','x',{t:'pa',v:'n'},'big')}</div>${bt('มีคนตอบถูกแล้ว (จบรอบเดา)','flag',{t:'pd'},'big')}</div>`;
+  h+=ros();
+ }
+ if(V.ph=='pv')h+=`<div class=c><div class=big>${I('mask',26)}โหวตหาผู้บงการ</div>${tmr(rem,60)}${r=='a'?`<div class=mu style="text-align:center">คนตอบไม่ต้องโหวต รอดูผล</div>`:`<div class=grid>${V.pl.filter(p=>p.id!=m.id&&p.name!=P.an).map(p=>vb(p,'pvote')).join('')}</div>${vl()}`}</div>`+ros();
+ if(V.ph=='end')h+=`<div class=c><div class=big>${I('crown',28)}${V.res.win=='g'?'จับผู้บงการได้! ฝ่ายนักเดาชนะ':'ผู้บงการรอดตัว! ผู้บงการกับคนตอบชนะ'}</div><div>${I('mask',16)} ผู้บงการ: <b>${e(P.mpn)}</b><br>${I('eye',16)} คนตอบ: <b>${e(P.an)}</b><br>${I('help',16)} คำลับ: <b>${e(wd(P.w))}</b></div></div>`+ros();
+ return h}
+function pmStart(ids){const cs=S.cfg.cats.length?S.cfg.cats:['pl'],cat=cs[Math.random()*cs.length|0],L=IMD[cat],x=L[Math.random()*L.length|0].split('|'),a=ids[0],mp=ids[1];
+ S.pl.forEach(p=>{p.role=p.id==a?'คนตอบ':p.id==mp?'ผู้บงการ':'นักเดา'});S.pm={cat,w:x.slice(0,3),ans:a,mp,log:[]};S.ph='pq';push()}
+function pmFin(){clearTimeout(S.tm);const c={};Object.values(S.votes).forEach(i=>c[i]=(c[i]||0)+1);const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(i=>c[i]==mx);S.res={win:(top.length==1&&top[0]==S.pm.mp)?'g':'m'};S.ph='end';push()}
+function pmv(m){if(S.g!='pm'||!S.pm||S.ph=='lobby')return null;const P=S.pm,end=S.ph=='end',nm=i=>(S.pl.find(x=>x.id==i)||{}).name||'';return{cat:P.cat,w:(m.id==P.ans||m.id==P.mp||end)?P.w:null,an:nm(P.ans),mpn:end?nm(P.mp):'',log:P.log.slice(-10),qn:P.log.length,r:m.id==P.ans?'a':m.id==P.mp?'m':'g'}}
+function imStart(ids){
+ const cs=S.cfg.cats.length?S.cfg.cats:['pl'],cat=cs[Math.random()*cs.length|0],L=IMD[cat],x=L[Math.random()*L.length|0].split('|');
+ const imp=ids[0],jobs=sh((x[4]||'').split(',').filter(Boolean).map(j=>j.split('/')[0]));let k=0;
+ S.pl.forEach(p=>{p.role=p.id==imp?'ผู้แฝงตัว':'ผู้เล่นปกติ';p.job=cat=='pl'&&p.id!=imp&&jobs.length?jobs[k++%jobs.length]:''});
+ S.im={cat,w:x.slice(0,3),n:+x[3]||1,imp,ord:sh(ids),t:-1,guess:''};
+ S.ph='talk';S.dl=Date.now()+8000;push();S.tm=setTimeout(imStep,8000);
+}
+function imStep(){
+ S.im.t++;if(S.im.t>=S.pl.length*S.cfg.rounds){S.ph='ivote';S.dl=Date.now()+60000;S.tm=setTimeout(imFin,60000);return push()}
+ S.dl=Date.now()+S.cfg.sec*1000;push();S.tm=setTimeout(imStep,S.cfg.sec*1000);
+}
+function imFin(){
+ clearTimeout(S.tm);
+ const c={};Object.values(S.votes).forEach(i=>c[i]=(c[i]||0)+1);
+ const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(i=>c[i]==mx);
+ if(top.length==1&&top[0]==S.im.imp){S.ph='end';S.res={win:'good',why:'caught'}}else S.ph='guess';
+ push();
+}
+function gsend(){const v=$('#gs').value.trim();if(v)send({t:'guess',v})}
+function setLang(l){LANG=l||(LANG=='lo'?'th':'lo');try{localStorage.pglang=LANG}catch(_){}draw()}
+const langB=()=>`<span class=lg><button class="chip ${LANG=='th'?'on':''}" onclick="setLang('th')">ไทย</button><button class="chip ${LANG=='lo'?'on':''}" onclick="setLang('lo')">ລາວ</button></span>`;
+const appRules=()=>`<div class=c><b>${I('users',18)} กฎของแอป</b><ol>${APPR.map(r=>'<li>'+e(r)+'</li>').join('')}</ol></div>`;
+const gameRules=g=>`<div class=c><b>${I(GI[g],18)} ${GN[g]} · วิธีเล่น</b><ol>${RULES[g].map(r=>'<li>'+e(r)+'</li>').join('')}</ol></div>`;
+function helpP(){return hd('กฎและวิธีใช้','help',`<button class=ib onclick="page='home';draw()">${I('back')}</button>`,langB())+setCard()+appRules()+Object.keys(GN).map(g=>gcard(g,`onclick="rg='${g}';page='rules';draw()"`)).join('')}
+const tmr=(r,t)=>`<div class=wd>${r}</div><div class=bar2><b style="width:${Math.min(100,Math.max(0,(1-r/t)*100))}%"></b></div><div class=mu style="text-align:center">เหลือเวลาโหวต (วินาที)</div>`;
+function cmCard(){const c=V.cfg,H=V.host;return `<div class=c><b>ตั้งค่าเกม</b><div class=r><span>เวลานอนต่อรอบ (วินาที)</span>${H?`<span class=st><button class=ib onclick='send({t:"cfg",k:"cs",d:-2})'>${I('minus',16)}</button><b>${c.cs||12}</b><button class=ib onclick='send({t:"cfg",k:"cs",d:2})'>${I('plus',16)}</button></span>`:`<b>${c.cs||12}</b>`}</div></div>`}
+function cfgCard(){
+ const c=V.cfg,H=V.host,st=(k,v)=>H?`<span class=st><button class=ib onclick='send({t:"cfg",k:"${k}",d:-1})'>${I('minus',16)}</button><b>${v}</b><button class=ib onclick='send({t:"cfg",k:"${k}",d:1})'>${I('plus',16)}</button></span>`:`<b>${v}</b>`;
+ return `<div class=c><b>ตั้งค่าเกม</b>${V.g=='pm'?'':`<div class=r><span>เวลาต่อคน (วินาที)</span>${st('sec',c.sec)}</div><div class=r><span>จำนวนรอบ</span>${st('rounds',c.rounds)}</div>`}<div style="margin-top:8px"><span class=mu>หมวดคำ</span><br>${Object.keys(IMC).map(k=>`<button class="chip ${c.cats.includes(k)?'on':''}" ${H?`onclick='send({t:"cat",c:"${k}"})'`:''}>${IMC[k]}</button>`).join('')}</div></div>`;
+}
+/* ---------- AUDIO (generated in the browser, no audio files) ---------- */
+let AC=null,mg=null,mus=null,sfxOn=true,musOn=true,mT=0,mS=0,mTh='sys',mTm=null,AU={};
+try{sfxOn=localStorage.pgsfx!='0';musOn=localStorage.pgmus!='0'}catch(_){}
+function ac(){
+ if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;mg.connect(AC.destination);mus=AC.createGain();mus.gain.value=musOn?.7:0;mus.connect(mg);try{navigator.audioSession.type='playback'}catch(_){}}catch(_){AC=null}}
+ if(AC&&AC.state=='suspended')AC.resume();return AC;
+}
+function tone(f,t0,d,ty='sine',v=.2,out=mg,a=.01){
+ const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+ o.connect(g);g.connect(out);o.start(t0);o.stop(t0+d+.05);
+}
+const SF={tap:[[700,0,.05,'triangle',.1]],tick:[[1000,0,.05,'square',.06]],join:[[600,0,.08],[800,.09,.1]],vote:[[520,0,.08],[390,.08,.14]],
+ start:[[392,0,.12],[523,.12,.12],[659,.24,.28]],turn:[[660,0,.12],[880,.13,.22]],wake:[[880,0,.1],[1175,.12,.22]],
+ day:[[523,0,.14],[659,.14,.14],[784,.28,.3]],night:[[330,0,.4],[247,.3,.6]],
+ win:[[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.5]],lose:[[392,0,.2],[330,.2,.2],[262,.4,.6,'sawtooth',.1]]};
+function sfx(n){if(!sfxOn||!ac())return;const t=AC.currentTime;(SF[n]||[]).forEach(([f,o,d,ty,v])=>tone(f,t+o,d,ty||'sine',v||.2))}
+const MS={sys:[196,[0,2,4,7,9],84],ww:[110,[0,3,5,7,10],66],av:[147,[0,2,3,7,8],72],cm:[174,[0,2,4,7,9],100],im:[123,[0,1,5,7,8],78]};
+function musLoop(){
+ if(!AC||!musOn)return;
+ const [r,sc,bpm]=MS[mTh]||MS.sys,sp=60/bpm/2;
+ if(mT<AC.currentTime)mT=AC.currentTime+.05;
+ while(mT<AC.currentTime+.4){
+  const i=mS++,t=mT;
+  if(i%16==0)[1,1.5,2].forEach(k=>tone(r*k/2,t,sp*15,'sine',.05,mus,1.2));
+  if(i%2==0||Math.random()<.25){const d=sc[(i*5+(i>>3)*3)%sc.length];tone(r*2*Math.pow(2,d/12),t,sp*1.8,'triangle',.06,mus)}
+  mT+=sp;
+ }
+}
+function musUpdate(){
+ if(!AC)return;if(!bD.length)bInit();
+ mus.gain.setTargetAtTime(musOn?.7:0,AC.currentTime,.1);bSync();
+}
+function setAud(k){
+ if(k=='sfx')sfxOn=!sfxOn;else if(k=='mus')musOn=!musOn;else{const on=sfxOn||musOn;sfxOn=musOn=!on}
+ try{localStorage.pgsfx=sfxOn?1:0;localStorage.pgmus=musOn?1:0}catch(_){}
+ ac();musUpdate();draw();
+}
+const audB=()=>`<button class=ib onclick="setAud('all')">${I(sfxOn||musOn?'volume':'volumeoff',20)}</button>`;
+const setCard=()=>`<div class=c><b>${I('volume',18)} ตั้งค่า</b><div class=r><span>เสียงเอฟเฟกต์</span><button class="chip ${sfxOn?'on':''}" onclick="setAud('sfx')">${sfxOn?'เปิดอยู่':'ปิดอยู่'}</button></div><div class=r><span>เพลงพื้นหลัง</span><button class="chip ${musOn?'on':''}" onclick="setAud('mus')">${musOn?'เปิดอยู่':'ปิดอยู่'}</button></div></div>`;
+function audio(){
+ const A=AU;AU={};
+ if(!V||!V.ph||V.ph=='locked')return;
+ const m=V.me||{},im=V.im,n=V.pl.length,rem=Math.ceil((V.rem-(Date.now()-V.at))/1000);
+ if(A.ph&&A.ph!=V.ph){
+  if(A.ph=='lobby'){sfx('start');if(V.ph=='night')ev('night')}
+  else if(V.ph=='day'){sfx('day');ev('day')}
+  else if(V.ph=='ivote'||V.ph=='pv')sfx('vote');
+  else if(V.ph=='end'){const w=im?(im.win=='good')==!im.imp:(V.g=='cm'&&V.res)?V.res.mice==!(m.thief||m.drunk):(V.g=='pm'&&V.res&&V.pm)?(V.res.win=='g')==(V.pm.r=='g'):null;if(w!=null){sfx(w?'win':'lose');ev(w?'win':'lose')}}
+ }
+ if(V.g=='ww'&&A.ph=='play'&&V.ph=='play'&&A.day!==V.day){sfx(V.day?'day':'night');ev(V.day?'day':'night')}
+ if(V.ph=='night'&&V.step>0&&m.time==V.step&&A.step!=V.step)sfx('wake');
+ if(im&&V.ph=='talk'&&im.t>=0&&im.ord[im.t%n]==m.id){if(A.t!=im.t)sfx('turn');else if(rem<=3&&rem>0&&A.rem!=rem)sfx('tick')}
+ if(V.g=='av'&&A.q!=V.q){if(V.q=='open'){ev('ride');if(V.pl.some(p=>p.tm&&p.id==m.id))sfx('turn')}if(V.q=='show'){sfx('vote');ev('tok')}}
+ if(V.ph=='lobby'&&A.n!=null&&n>A.n)sfx('join');
+ AU={ph:V.ph,day:V.day,step:V.step,t:im?im.t:null,rem,q:V.q,n};
+}
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('button,.gc')){ac();sfx('tap');musUpdate()}},true);
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
+/* ---------- BGM (mp3 files in /music), chat, stage, effects ---------- */
+// เปลี่ยนเพลงได้ที่ตารางนี้: คีย์ -> ชื่อไฟล์ mp3 ข้าง index.html (ไม่ต้องใส่ .mp3)
+const BG={sys:'system',wwd:'daytime',wwn:'midnight',av:'lord',avm:'mission',avr:'nerves',cmn:'scheming',cmd:'investigations',cme:'sneaky',imt:'importer',imv:'tempting',ime:'windswept'},FB={},bBad={},STING='unseen',STING_MS=15000;
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+let bD=[],bCur=-1,bFile='',bSting=0,bPos={},bTn=null,bNa=0;
+function bkey(){
+ if(!V||!V.ph||V.ph=='lobby'||V.ph=='locked'||V.ph=='gone')return'sys';
+ const g=V.g,p=V.ph;
+ if(g=='ww')return V.day?'wwd':'wwn';
+ if(g=='av')return V.q=='open'?'avm':V.q=='show'?'avr':'av';
+ if(g=='cm')return p=='night'?'cmn':p=='day'?'cmd':'cme';
+ return g=='pm'?(p=='pv'?'imv':p=='end'?'ime':'imt'):p=='talk'?'imt':p=='end'?'ime':'imv';
+}
+function bInit(){for(let i=0;i<3;i++){const el=new Audio(),g=AC.createGain();el.preload='auto';g.gain.value=0;try{AC.createMediaElementSource(el).connect(g);g.connect(mus)}catch(_){}
+ el.src=SIL;el.play().then(()=>{if(el.src==SIL)el.pause()}).catch(()=>{});bD.push({el,g,f:''})}}
+function bFade(d,v,s,cb){const t=AC.currentTime;d.g.gain.cancelScheduledValues(t);d.g.gain.setValueAtTime(d.g.gain.value,t);d.g.gain.linearRampToValueAtTime(v,t+s);if(cb)setTimeout(cb,s*1000+60)}
+function bGo(f){
+ const c=bD[bCur];
+ if(f==bFile){if(c&&c.el.paused)c.el.play().catch(()=>{});return}
+ if(c){const of=c.f;bPos[of]=c.el.currentTime;bFade(c,0,1.2,()=>{if(c.f==of)c.el.pause()})}
+ bCur=(bCur+1)%3;const d=bD[bCur],st=f==STING?0:(bPos[f]||0);bFile=f;d.f=f;
+ d.el.loop=true;d.el.src=f+'.mp3';d.el.onerror=()=>{if(FB[f]&&!bBad[f]){bBad[f]=1;bFile='';bSync()}};
+ d.el.onloadedmetadata=()=>{if(st>0&&st<d.el.duration-3)d.el.currentTime=st};
+ d.el.play().catch(()=>{});bFade(d,1,1.2);
+}
+function bSync(){
+ if(!AC||!bD.length)return;
+ if(V&&V.g=='ww'&&V.ph=='play'){const na=V.pl.filter(p=>p.al).length;
+  if(bTn!=null&&V.tn&&(!bTn||na<bNa)){bSting=Date.now()+STING_MS;ev('tn');setTimeout(bSync,STING_MS+100)}
+  bTn=!!V.tn;bNa=na}else bTn=null;
+ if(!musOn||document.hidden){const c=bD[bCur];if(c&&!c.el.paused){bPos[c.f]=c.el.currentTime;c.el.pause()}bFile='';return}
+ {const f0=Date.now()<bSting?STING:BG[bkey()];bGo(bBad[f0]&&FB[f0]?FB[f0]:f0)}
+}
+document.addEventListener('visibilitychange',bSync);
+/* chat */
+let cOpen=0,cSeen=0,cSig='',cT=0;
+const CL={t:['แชท','ແຊັດ'],p:['พิมพ์ข้อความ…','ພິມຂໍ້ຄວາມ…'],s:['ส่ง','ສົ່ງ'],e:['ยังไม่มีข้อความ ไม่อยากพูดหรือเปิดไมค์ไม่ได้ พิมพ์ที่นี่ได้เลย','ຍັງບໍ່ມີຂໍ້ຄວາມ ບໍ່ຢາກເວົ້າ ຫຼື ເປີດໄມ້ບໍ່ໄດ້ ພິມຢູ່ນີ້ໄດ້ເລີຍ'],g:['แชทรวม','ແຊັດລວມ'],o:['ออนไลน์','ອອນລາຍ'],l:['แชทปิดตอนกลางคืน','ແຊັດປິດຕອນກາງຄືນ'],w:['กระซิบหาหมาป่าด้วยกัน (เฉพาะหมาป่าเห็น)','ກະຊິບຫາໝາປ່າດ້ວຍກັນ (ສະເພາະໝາປ່າເຫັນ)'],d:['ถูกกำจัด','ຖືກກຳຈັດ'],m:['คุณถูกปิดปาก วันนี้พิมพ์ไม่ได้','ເຈົ້າຖືກປິດປາກ ມື້ນີ້ພິມບໍ່ໄດ້'],r:['ทีมภารกิจออกเดินทาง','ທີມພາລະກິດອອກເດີນທາງ']},L2=k=>CL[k][LANG=='lo'?1:0];
+function chat(){
+ const on=V&&V.ph&&V.ph!='locked',b=$('#cb'),p=$('#cp');
+ b.style.display=on?'flex':'none';if(!on){p.classList.remove('o');cOpen=0;cSeen=0;cT=0;if(cSig){cSig='';$('#cm').innerHTML='';$('#ci').value=''}return}
+ if(!b.firstChild)b.innerHTML=I('chat',24)+'<b id=cn></b>';
+ const ch=V.ch||[],last=ch.length?ch[ch.length-1].i:0;
+ if(last<cSeen)cSeen=0;
+ p.classList.toggle('o',!!cOpen);if(cOpen)cSeen=last;
+ const un=ch.filter(x=>x.i>cSeen&&x.id!=V.me.id).length,n=$('#cn');n.textContent=un;n.style.display=un?'block':'none';
+ const sig=ch.map(x=>x.i)+'|'+V.cl+V.cw+LANG+cOpen+cT+(cT?G.msgs.length+'/'+G.on:'');if(sig==cSig)return;cSig=sig;
+ $('#ch').innerHTML=I('chat',20)+`<button class="ib tb${cT?'':' on'}" onclick="cT=0;cSig='';chat()">${L2('t')}</button><button class="ib tb${cT?' on':''}" onclick="cT=1;cSig='';chat()">${L2('g')}</button>${cT?`<span class=mu>${L2('o')} ${G.on}</span>`:''}<button class=ib style="margin-left:auto" onclick="cOpen=0;chat()">${I('x',16)}</button>`;
+ const i=$('#ci');i.placeholder=cT?L2('p'):V.cl?(V.mu?L2('m'):L2('l')):V.cw?L2('w'):L2('p');i.disabled=cT?false:!!V.cl;$('#cs2').textContent=L2('s');
+ $('#cm').innerHTML=cT?(G.msgs.length?G.msgs.slice(-30).map(x=>`<div class="mg ${x.u==me?'me':''}"><small>${e(x.n)}</small>${e(x.t)}</div>`).join(''):`<div class=mu style="text-align:center;padding:20px">${e(tr('ยังไม่มีข้อความ ทักทายหาเพื่อนเล่นได้เลย'))}</div>`):ch.length?ch.map(x=>`<div class="mg ${x.id==V.me.id?'me':''}${x.w?' wf':''}"><small>${e(x.n)}</small>${e(x.t)}</div>`).join(''):`<div class=mu style="text-align:center;padding:20px">${L2('e')}</div>`;
+ $('#cm').scrollTop=1e6;
+}
+function cs(){if(cT)return gSend('ci');const i=$('#ci'),v=i.value.trim();if(v&&V&&!V.cl){send({t:'chat',v});i.value=''}}
+/* animated stage (lives outside #app so it never restarts on redraw) */
+const SC={
+ ww:()=>`<div class=ww><i class=sx></i><i class=mo></i><i class=su></i><i class=fg></i><i class=fg style="top:72px;animation-delay:-8s"></i><svg viewBox="0 0 300 50" preserveAspectRatio=none style="left:0;bottom:0;width:100%;height:50px"><path class=tre d="M0 50${Array.from({length:22},(_,k)=>`L${k*14} 50L${k*14+7} ${14+(k*7%5)*5}L${k*14+14} 50`).join('')}V50z"/></svg><i class=ey style="left:34%"></i><i class=ey style="left:37%"></i><i class=ey style="left:71%"></i><i class=ey style="left:74%"></i></div>`,
+ av:()=>`<div class=av0><i class=tb>${[[50,0],[100,38],[81,100],[19,100],[0,38]].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join('')}</i><i class=ic>${I('shield',34)}</i>${[8,22,38,55,70,86,94].map((x,k)=>`<i class=em style="left:${x}%;animation-delay:-${k*.6}s"></i>`).join('')}</div>`,
+ cm:()=>`<div class=cm0><i class=ch>${I('cheese',30)}</i>${[[4.5,0],[7,-2],[10,-5]].map(([d,o])=>`<i class=ms style="animation-duration:${d}s;animation-delay:${o}s">${I('mouse',22)}</i>`).join('')}</div>`,
+ pm:()=>`<div class=pm0>${[12,30,50,70,88].map((x,k)=>`<i class=pl style="left:${x}%;animation-delay:-${k*.7}s"><u></u></i>`).join('')}<i class=ic>${I('eye',34)}</i></div>`,
+ im:()=>`<div class=im0><i class=bm></i>${[15,45,75].map((x,k)=>`<i class=qm style="left:${x}%;animation-delay:-${k*2.3}s">?</i>`).join('')}<i class=ic>${I('mask',40)}</i><i class=eq><u></u><u style="animation-delay:-.2s"></u><u style="animation-delay:-.4s"></u><u style="animation-delay:-.1s"></u><u style="animation-delay:-.3s"></u></i></div>`};
+const vb=(p,t,sel=V.mv)=>{const on=sel==p.id;return bt(e(p.name),on?'check':'',{t,id:p.id},on?'p on vt':sel?'dim':'')};
+const vl=()=>{const p=V.pl.find(x=>x.id==V.mv);return p?`<div class=mu style="text-align:center;margin-top:6px">${I('check',14)} คุณเลือกโหวตแล้ว: <b>${e(p.name)}</b> · แตะคนอื่นเพื่อเปลี่ยน</div>`:''};
+const avB=()=>!V.q?bt('เปิดโหวตภารกิจ','flag',{t:'q',v:'open'})+bt('ทีมไม่ผ่าน ส่งต่อกษัตริย์','plus',{t:'nq'}):V.q=='open'?bt('เปิดผล','eye',{t:'q',v:'show'}):bt('เปลี่ยนกษัตริย์','crown',{t:'nq'});
+function avUI(m){let h='';if(V.sc.length)h+=`<div class=c><div class=big>${V.sc.map(x=>I(x=='s'?'check':'x',26)).join(' ')}</div></div>`;
+ if(V.aw)h+=`<div class=c><div class=big>${I('crown',28)}${V.aw=='e'?'ฝ่ายร้ายชนะ!':'ฝ่ายดีชนะ!'}</div>${V.asn?`<div style="text-align:center">มือสังหารเลือก ${e(V.asn)}</div>`:''}</div>`;
+ else if(V.as)h+=m.role=='มือสังหาร'?`<div class=c><b>${I('x',18)} คุณคือมือสังหาร! เลือกคนที่คิดว่าเป็นเมอร์ลิน</b><div class=grid>${V.pl.filter(p=>p.id!=m.id).map(p=>bt(e(p.name),'',{t:'asn',id:p.id})).join('')}</div></div>`:`<div class=c><div class=big>${I('x',24)}ฝ่ายดีทำภารกิจสำเร็จ 3 ครั้ง มือสังหารกำลังเลือกเมอร์ลิน…</div></div>`;
+ return h}
+function wwUI(m,rem){
+ const me=V.pl.find(p=>p.id==m.id)||{},live=me.al,w=V.wl.includes(m.id),ws=V.ws,tot=ws=='d'?60:ws=='h'?20:ws=='v'?30:V.kl?5:V.ntr=='หมาป่า'?40:20,alive=V.pl.filter(p=>p.al).length,need=Math.floor(alive/2)+1;
+ let h=`<div class=c><div class=big>${I(V.day?'sun':'moon',28)}${ws=='e'?(V.win=='v'?'ชาวบ้านชนะ!':V.win=='t'?'ช่างฟอกหนังชนะ!':'หมาป่าชนะ!'):ws=='n'?'กลางคืน':ws=='h'?'นายพรานยิง!':ws=='v'?'โหวตกำจัดคนในหมู่บ้าน':'กลางวันที่ '+V.rd}</div>`;
+ if(ws!='e'&&!(ws=='n'&&!V.ntr&&!V.kl))h+=`<div class=wd>${rem}</div><div class=bar2><b style="width:${Math.min(100,(1-rem/tot)*100)}%"></b></div><div class=mu style="text-align:center">${ws=='d'?'เวลาคุยกัน':ws=='v'?'เวลาโหวต':ws=='h'?'นายพรานกำลังยิง':V.kl?'หมาป่าเลือกเหยื่อแล้ว':'ถึงตาคุณ'}</div>`;
+ h+='</div>';
+ if(V.an&&V.an.length)h+=`<div class=c>${V.an.map(a=>`<div class=big>${I(a.t=='mute'?'eyeoff':a.t=='none'||a.t=='none2'?'check':'skull',24)}${a.t=='dead'?'เมื่อคืนนี้ '+e(a.n)+' ถูกฆ่า':a.t=='out'?'ชาวบ้านโหวตกำจัด '+e(a.n):a.t=='shot'?'นายพรานยิง '+e(a.n):a.t=='mute'?'🤐 '+e(a.n)+' ถูกปิดปาก วันนี้พูดไม่ได้':a.t=='none2'?'เมื่อคืนนี้ไม่มีใครตาย':'โหวตแล้วไม่มีใครถูกกำจัด'}</div>`).join('')}</div>`;
+ if(ws=='h')return h+(V.hh?`<div class=c><b>${I('x',18)} นายพราน: เลือกคนที่จะยิง</b><div class=grid>${V.pl.filter(p=>p.al).map(p=>bt(e(p.name),'',{t:'wh',id:p.id})).join('')}</div></div>`:`<div class=c><div class=big>${I('x',24)}นายพรานกำลังเลือกคนที่จะยิง…</div></div>`);
+ if(V.sl.length)h+=`<div class=c><b>${I('eye',18)} ผลที่ส่องดู</b><br>${V.sl.map(e).join('<br>')}</div>`;
+ if(!live&&ws!='e')return h+`<div class=c><div class=big>${I('skull',24)}คุณถูกกำจัดแล้ว ดูเกมต่อได้</div></div>`;
+ if(ws=='d')h+=`<div class=c>${bt(`ข้ามเวลาคุย (${V.sk}/${need})`,'flag',{t:'wsk'},V.ms?'p on vt big':'big')}</div>`;
+ if(ws=='v')h+=`<div class=c><div class=grid>${V.pl.filter(p=>p.al&&p.id!=m.id).map(p=>vb(p,'wvote')).join('')}</div>${bt('ข้ามโหวต (ไม่กำจัดใคร)',V.mv=='-'?'check':'flag',{t:'wvote',id:'-'},V.mv=='-'?'p on vt big':'big')}${vl()}</div>`;
+ if(ws=='n'){const nt=V.ntr,al=V.pl.filter(p=>p.al);h+=nt=='หมาป่า'&&!V.kl?`<div class=c><b>${I('wolf',18)} เลือกเหยื่อร่วมกัน (ต้องเลือกคนเดียวกัน)</b><div class=grid>${al.filter(p=>!V.wl.includes(p.id)).map(p=>vb(p,'wk',V.wp)).join('')}</div>${V.wpk.length?`<div class=mu style="margin-top:6px">${V.wpk.map(e).join('<br>')}</div>`:''}</div>`:nt&&nt!='หมาป่า'&&!V.nd?`<div class=c><b>${I(nt=='ผู้หยั่งรู้'?'eye':nt=='บอดี้การ์ด'?'shield':'mask',18)} ${nt}: ${nt=='ผู้หยั่งรู้'?'เลือกคนที่จะส่องดู':nt=='บอดี้การ์ด'?'เลือกคนที่จะปกป้อง':'เลือกคนที่จะปิดปากพรุ่งนี้'}</b><div class=grid>${al.filter(p=>nt=='บอดี้การ์ด'?p.id!=V.lp:p.id!=m.id).map(p=>bt(e(p.name),'',{t:'wa',id:p.id})).join('')}</div></div>`:w&&V.kl?`<div class=c><div class=big>${I('wolf',24)}เลือกเหยื่อแล้ว</div></div>`:`<div class=c><div class=big>${I('moon',24)}หลับอยู่…</div></div>`}
+ return h;
+}
+const WR=['ผู้หยั่งรู้','บอดี้การ์ด','ผู้ปิดปาก','คนถึก','นายพราน','ช่างฟอกหนัง','ลูกหมาป่า'],RI={'หมาป่า':'role-werewolf.jpg','ชาวบ้าน':'role-villager.jpg','ช่างฟอกหนัง':'role-tanner.jpg','ผู้หยั่งรู้':'role-seer.jpg','ผู้ปิดปาก':'role-spellcaster.jpg','คนถึก':'role-toughguy.jpg','ลูกหมาป่า':'role-wolfcub.jpg','บอดี้การ์ด':'role-bodyguard.jpg','นายพราน':'role-hunter.jpg'},
+RD={'หมาป่า':'ทุกคืนตื่นมาพร้อมหมาป่าตัวอื่น แล้วช่วยกันเลือกคนที่จะกำจัด','ชาวบ้าน':'หาหมาป่าให้เจอแล้วโหวตกำจัดพวกมัน','ช่างฟอกหนัง':'คุณเกลียดงานและชีวิตตัวเอง คุณชนะถ้าถูกกำจัด','ผู้หยั่งรู้':'ทุกคืนเลือก 1 คนเพื่อรู้ว่าเป็นชาวบ้านหรือหมาป่า','ผู้ปิดปาก':'ทุกคืนเลือก 1 คนที่จะพูดไม่ได้ในวันถัดไป','คนถึก':'ถ้าหมาป่าพยายามกำจัดคุณ คุณจะไม่ตายจนกว่าจะถึงคืนถัดไป','ลูกหมาป่า':'ตื่นกับหมาป่าทุกคืน ถ้าคุณถูกกำจัด คืนถัดไปหมาป่ากำจัดได้ 2 คน','บอดี้การ์ด':'ทุกคืนเลือก 1 คนที่คืนนั้นจะไม่ถูกหมาป่ากำจัด','นายพราน':'ถ้าคุณถูกกำจัด คุณยิงกำจัดอีกคนได้ทันที'};
+function roleCard(){const n=V.pl.length,w=n<7?1:n<10?2:3,on=V.cfg.roles||[],H=V.host,use=WR.filter(r=>on.includes(r));
+ return `<div class=c><b>บทบาทในเกม</b><div class=mu>หมาป่า ${w} ตัว (ตามจำนวนผู้เล่น) · เลือกบทบาทเสริมได้ ที่เหลือเป็นชาวบ้าน${use.length>n-w?' · บทบาทเกินจำนวนผู้เล่น ตัดบทบาทท้ายๆ ออกอัตโนมัติ':''}</div><div class=rg><div class="rk on fx"><img src="${RI['หมาป่า']}" loading=lazy alt=""><b>หมาป่า ×${w}</b></div><div class="rk on fx"><img src="${RI['ชาวบ้าน']}" loading=lazy alt=""><b>ชาวบ้าน</b></div>${WR.map(r=>`<div class="rk ${on.includes(r)?'on':''}" ${H?`onclick='send({t:"role",r:"${r}"})'`:''}><img src="${RI[r]}" loading=lazy alt=""><b>${r}</b></div>`).join('')}</div></div>`}
+let SK='',PK='';
+function stage(){
+ const on=V&&V.ph&&V.ph!='locked'&&!rm,s=$('#stage');document.body.classList.toggle('stg',!!on);if(!on)return;
+ if(SK!=V.g){SK=V.g;s.innerHTML=SC[V.g]()}
+ const h=app.querySelector('.hdr');if(h)$('#wrap').style.setProperty('--hh',h.offsetHeight+'px');
+ const r=s.firstElementChild,g=V.g,im=V.im,tk=im&&V.ph=='talk'&&im.t>=0;
+ [['d',g=='ww'?V.day:g=='cm'&&(V.ph=='day'||V.ph=='end')],['t',V.tn],['m',V.q=='open'],['k',tk],['y',tk&&im.ord[im.t%V.pl.length]==V.me.id]].forEach(([c,v])=>r.classList.toggle(c,!!v));
+}
+function pop(){const k=V?[V.g,V.ph,V.day,V.q].join():page+rm;if(k==PK)return;PK=k;[...app.children].forEach((x,i)=>{if(x.classList.contains('c')){x.style.animationDelay=i*50+'ms';x.classList.add('pop')}})}
+let dM={};
+function dth(){if(!V||V.g!='ww'||V.ph!='play'){dM={};return}const f=Object.keys(dM).length;V.pl.forEach(p=>{if(f&&dM[p.id]&&!p.al){sfx('vote');ev('dead',p.name)}dM[p.id]=p.al})}
+function ev(k,x){
+ const o=$('#ev'),d=document.createElement('div');
+ if(k=='ride'){const t=V.pl.filter(p=>p.tm);if(!t.length)return;d.className='rd';d.innerHTML='<em class=rl>'+L2('r')+'</em><b class=rc>5</b>'+t.map((p,i)=>`<i class=hr style="top:${20+(i+.5)*60/t.length}%;animation-delay:${i*.3}s"><u>🐎</u><s>${e(p.name)}</s></i>`).join('');let c=5;const iv=setInterval(()=>{c--;const r=d.querySelector('.rc');if(r)r.textContent=Math.max(c,0);if(c<=0)clearInterval(iv)},1000);setTimeout(()=>{clearInterval(iv);d.remove()},5200)}
+ else if(k=='win'){d.innerHTML=Array.from({length:36},()=>`<i class=cf style="left:${Math.random()*100}%;background:hsl(${Math.random()*360} 80% 60%);animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s"></i>`).join('');setTimeout(()=>d.remove(),4600)}
+ else if(k=='tok'){const a=[...Array(V.qs).fill(1),...Array(V.qf).fill(0)].sort(()=>Math.random()-.5);if(!a.length)return;d.className='tkr';d.style.animationDuration=a.length*.5+2+'s';d.innerHTML=a.map((x,i)=>`<i class="tk ${x?'ok':'no'}" style="animation-delay:${i*.5}s">${I(x?'check':'x',30)}</i>`).join('');setTimeout(()=>d.remove(),a.length*500+2200)}
+ else if(k=='dead'){d.className='dd';d.innerHTML=I('skull',28)+'<b>'+e(x)+' '+L2('d')+'</b>';setTimeout(()=>d.remove(),2600)}
+ else{d.className='ev '+k;setTimeout(()=>d.remove(),2800)}
+ o.appendChild(d)
+}
+/* ---------- PWA ---------- */
+let dip=null;window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();dip=ev;draw()});
+const sa=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(_){return false}};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+const instCard=()=>sa()?'':`<div class=c><b>${I('plus',18)} ติดตั้งแอป</b><div class=mu style="margin:4px 0">${ios?'iPhone: แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”':'Android: เมนู ⋮ ของ Chrome → “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”'}</div>${dip?`<button class="btn p big" onclick="dip.prompt();dip=null;draw()">${I('plus',18)}ติดตั้งแอป</button>`:''}</div>`;
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const TC={pm:'#190019',sys:'#17151C',ww:'#182B30',av:'#0A0F14',cm:'#231E11',im:'#2C0107'};
+function draw(){
+ draw0();if(LANG=='lo')app.innerHTML=tr(app.innerHTML);
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TC[document.documentElement.dataset.g]||TC.sys;
+ audio();musUpdate();stage();chat();pop();dth();gUp();a11y();if(LANG=='lo')loLF();document.body.classList.toggle('lo',LANG=='lo');document.documentElement.lang=LANG;
+}
+setInterval(()=>{if(V&&(V.ph=='night'||V.ph=='talk'||(V.g=='ww'&&V.ph=='play')||(V.g=='av'&&V.q=='open')||V.ph=='ivote'||V.ph=='day'||V.ph=='pv'))draw()},1000);
+draw();setTimeout(gInit,1200);
+</script></body></html>
